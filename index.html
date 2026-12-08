@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2학년 3반 아카이브(테스트)</title>
+<meta name="claude:search" content="2025학년도 2학년 3반의 학급 아카이브 홈페이지. 어두운 차콜 배경과 진홍색 포인트, 명조체 제목을 쓴 국제학교 홈페이지 같은 고급스러운 디자인으로, 처음 온 사람을 위한 기본 사용법과 2단계 등록 안내, 좋아요와 댓글이 달리는 공지사항 게시판, 일상·수학여행·체육대회·시상식 주제별 사진첩, 반 명단에서 이름을 골라 등록하는 멤버 등록 기능이 있다. 졸업앨범이나 학급 연감 같은 기념 사이트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, 조용하고 품격 있는 기념 — 국제학교 홈페이지와 졸업 연감의 중간
+   IDEA 한 해를 묶어 서가에 꽂아 두는 양장본 학급 연감(Yearbook): 차콜 표지, 진홍 리본, 금박 같은 가는 선
+   PICTURE 첫 화면 전체를 채우는 표지 — 창문 빛이 드는 빈 교실 일러스트 위로 '2학년 3반'과 2025
+   COLOUR 흰 지면 #ffffff, 차콜 #2b3035, 진홍 #9a0009, 블러시 #f3e0e1, 회색 글자 #5d5d5d
+   TYPE Nanum Myeongjo(제목) + Noto Sans KR(본문)
+   LAYOUT 투명 메뉴 위 풀블리드 표지 → 숫자 띠 → 월별 연대기 → 갤러리 → 한마디 → 명단 → 차콜 푸터 / 폰에서는 한 줄 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#2b3035,#eceae6);--soft:light-dark(#5d5d5d,#a9adb1);--red:light-dark(#9a0009,#e0545c);--blush:light-dark(#f3e0e1,#2a1d1f);--line:light-dark(#e4e1dd,#2f3438);--char:#2b3035;--char2:#1f2327;--alt:light-dark(#f7f5f2,#1c2023)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Nanum Myeongjo",serif;line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px)}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin:14px 0 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:clamp(32px,4vw,56px)}
+.head::after{content:"";flex:1 1 100%;height:1px;background:var(--line);margin-top:20px}
+.small{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:22px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:#fff}
+.mark i{width:44px;height:44px;background:#9a0009;display:grid;place-items:center;font:800 15px "Nanum Myeongjo",serif;font-style:normal;color:#fff}
+.mark span{font:700 14px/1.3 "Noto Sans KR",sans-serif}
+.mark small{display:block;font-weight:300;opacity:.75;font-size:12px}
+nav a.l{color:#fff;text-decoration:none;font-size:14px;font-weight:400;padding:8px 0;border-bottom:1px solid transparent}
+.who{font-family:"Noto Sans KR",sans-serif;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:6px 14px 6px 6px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;min-height:40px}
+.who i{width:28px;height:28px;border-radius:50%;background:#9a0009;display:grid;place-items:center;font:700 13px "Noto Sans KR",sans-serif;font-style:normal}
+a.who:hover,button.who:hover{background:#9a0009;border-color:#9a0009}
+nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
+</style>
+<nav><div class="wrap">
+  <a class="mark" href="#top"><i>2·3</i><span>2학년 3반<small>2025학년도 아카이브</small></span></a>
+  <span class="who" id="who"><i aria-hidden="true">·</i><span>확인 중…</span></span><a class="l" href="#guide">사용법</a><a class="l" href="#notice">공지사항</a><a class="l" href="#archive">아카이브</a>
+</div></nav>
+
+<style>
+.cover{position:relative;min-height:min(100svh,880px);background:var(--char2);color:#fff;display:grid;align-items:end;overflow:hidden}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .txt{position:relative;padding:140px max(5vw,16px) clamp(48px,7vw,96px);max-width:1240px;width:100%;margin:0 auto}
+.cover .yr{font:300 15px "Noto Sans KR",sans-serif;display:flex;align-items:center;gap:14px;margin-bottom:18px;opacity:.9}
+.cover .yr::before{content:"";width:40px;height:2px;background:#e0545c}
+.cover h1{font-size:clamp(64px,11vw,148px);line-height:1;letter-spacing:-.035em}
+.cover p{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:22px 0 0;opacity:.88}
+.cover .credit{margin-top:10px;font-size:13px;color:#fff;opacity:.7;letter-spacing:.02em}
+.cover .scroll-cue{margin-top:30px;display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.4);padding:12px 22px;min-height:44px}
+.cover .scroll-cue:hover{background:#9a0009;border-color:#9a0009}
+.dust{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-18px,12px)}}
+</style>
+<header class="cover" id="top">
+  <svg viewBox="0 0 1440 880" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3237"/><stop offset="1" stop-color="#1a1d20"/></linearGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3c6" stop-opacity=".55"/><stop offset="1" stop-color="#f6e3c6" stop-opacity="0"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3530"/><stop offset="1" stop-color="#151311"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#16191c" stop-opacity="0"/><stop offset="1" stop-color="#16191c" stop-opacity=".92"/></linearGradient>
+      <g id="desk"><rect x="-70" y="-14" width="140" height="14" fill="#6b5240"/><rect x="-70" y="-14" width="140" height="3" fill="#8d6c52"/><rect x="-62" y="0" width="6" height="60" fill="#2a2724"/><rect x="56" y="0" width="6" height="60" fill="#2a2724"/><rect x="-40" y="-60" width="80" height="8" fill="#47413b" transform="translate(0,78)"/><rect x="-36" y="18" width="5" height="46" fill="#2a2724"/><rect x="31" y="18" width="5" height="46" fill="#2a2724"/></g>
+    </defs>
+    <rect width="1440" height="880" fill="url(#wall)"/>
+    <g transform="translate(860,90)">
+      <rect width="460" height="400" fill="#4a535b"/>
+      <rect x="12" y="12" width="436" height="376" fill="#c9b99c" opacity=".22"/>
+      <path d="M230 12v376M12 200h436" stroke="#2b3035" stroke-width="10"/>
+    </g>
+    <polygon points="860,490 1320,490 980,880 260,880" fill="url(#sun)"/>
+    <rect x="110" y="140" width="620" height="300" fill="#24302a" stroke="#5a4636" stroke-width="12"/>
+    <text x="150" y="220" fill="#d9d4c7" opacity=".35" font-family="Nanum Myeongjo,serif" font-size="34">2026. 1. 9.</text>
+    <text x="150" y="275" fill="#d9d4c7" opacity=".28" font-family="Nanum Myeongjo,serif" font-size="30">1년 동안 고마웠어</text>
+    <rect x="110" y="440" width="620" height="10" fill="#5a4636"/>
+    <rect y="610" width="1440" height="270" fill="url(#floor)"/>
+    <g id="rows"></g>
+    <g class="dust" fill="#f6e3c6" opacity=".5"><circle cx="980" cy="560" r="2"/><circle cx="1040" cy="610" r="1.5"/><circle cx="1120" cy="540" r="2.5"/><circle cx="1010" cy="660" r="1.4"/><circle cx="1180" cy="600" r="1.8"/></g>
+    <rect width="1440" height="880" fill="url(#shade)"/>
+  </svg>
+  <div class="txt">
+    <div class="yr">2025.3.4 — 2026.1.9</div>
+    <h1>2학년 3반</h1>
+    <p>2025년 2학년 3반의 순간들을 모아 둡니다.</p>
+    <div class="credit">Made by Claude Opus 5.5 &amp; 윤지민</div>
+    <a class="scroll-cue" href="#guide">기록 펼쳐 보기 ↓</a>
+  </div>
+</header>
+
+<style>
+.guide{background:var(--alt)}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.gc{background:var(--bg);border:1px solid var(--line);padding:clamp(22px,3vw,34px)}
+.gc .k{display:inline-block;font:500 13px "Noto Sans KR",sans-serif;color:var(--red);background:var(--blush);padding:3px 12px;margin-bottom:14px}
+.gc h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+.gc p{margin:0 0 10px}
+.gc .ok{border-left:3px solid var(--red);padding:10px 14px;background:var(--alt);margin-top:16px;font-size:15px}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:st}
+.steps li{position:relative;padding:18px 16px 16px;border:1px solid var(--line);background:var(--alt)}
+.steps li:last-child{background:#9a0009;border-color:#9a0009;color:#fff}
+.steps li:last-child small{color:rgba(255,255,255,.8)}
+.steps i{font:800 28px/1 "Nanum Myeongjo",serif;font-style:normal;color:var(--red);display:block;margin-bottom:10px}
+.steps li:last-child i{color:#fff}
+.steps b{display:block;font-weight:500;font-size:16px;margin-bottom:4px}
+.steps small{display:block;font-size:13px;color:var(--soft);line-height:1.5}
+.steps li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:22px;height:22px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:50%;font-size:12px;color:var(--soft);z-index:1}
+.warn{margin-top:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 22px;align-items:center;background:#9a0009;color:#fff;padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px)}
+.warn svg{width:56px;height:56px;color:#fff}
+.warn b{display:block;font:800 clamp(22px,2.6vw,30px)/1.25 "Nanum Myeongjo",serif;margin-bottom:8px}
+.warn p{margin:0;font-size:16px;line-height:1.7;color:rgba(255,255,255,.92)}
+.warn strong{font-weight:700;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:560px){.warn{grid-template-columns:1fr}.warn svg{width:44px;height:44px}}
+.gnote{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:860px){.gg{grid-template-columns:1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.steps li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%)}}
+</style>
+<section class="band guide" id="guide"><div class="wrap">
+  <div class="head"><div><h2>기본 사용법</h2><p class="lead">처음 왔다면 이것만 읽고 시작하세요.</p></div></div>
+  <div class="gg">
+    <div class="gc">
+      <span class="k">이 홈페이지는요</span>
+      <h3>심심해서 만든 우리 반 아카이브</h3>
+      <p>윤지민이 심심해서 만든 2학년 3반 홈페이지예요.</p>
+      <p>앞으로 계속 쓸지는 아직 잘 모르겠어요. 하지만 쓸모가 있다면 어떤 식으로든 활용할 수 있어요.</p>
+      <div class="ok">공지 확인, 사진 모으기, 좋아요·댓글까지 자유롭게 써 보세요.</div>
+    </div>
+    <div class="gc">
+      <span class="k">보안은 이렇게</span>
+      <h3>엉성하지만 나름 2단계 보안</h3>
+      <p>링크를 아는 사람만 들어올 수 있고, 아래 두 단계를 거쳐야 아카이브가 열려요.</p>
+      <ol class="steps">
+        <li><i>1</i><b>Claude 로그인</b><small>Claude 계정으로 로그인한 상태로 열기</small></li>
+        <li><i>2</i><b>등록하기</b><small>오른쪽 위 ‘등록하기’에서 내 이름을 고르고 반 코드 4자리 입력</small></li>
+        <li><i>✓</i><b>아카이브 열림</b><small>사진 보기·올리기, 좋아요·댓글 가능</small></li>
+      </ol>
+    </div>
+  </div>
+  <div class="warn" role="note">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 45 42H3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 18v11" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="35" r="2.2" fill="currentColor"/></svg>
+    <div><b>링크는 절대 반 밖으로 보내지 마세요</b><p>이 홈페이지의 가장 중요한 보안은 <strong>링크를 아는 사람만 들어올 수 있다는 것</strong>이에요. 다른 반 친구, 다른 학교 친구, SNS나 단체방 밖으로 링크가 나가면 우리 반 공지와 기록을 다른 사람이 볼 수 있어요. 링크는 2학년 3반 친구들끼리만!</p></div>
+  </div>
+</div></section>
+
+<style>
+.nlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.nlist li{border-bottom:1px solid var(--line)}
+.nlist details{padding:0}
+.nlist summary{list-style:none;display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:24px 4px;cursor:pointer}
+.nlist summary::-webkit-details-marker{display:none}
+.nlist summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.nlist .dt{font:800 26px/1 "Nanum Myeongjo",serif;color:var(--red);white-space:nowrap}
+.nlist .dt small{display:block;font:400 13px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:6px}
+.nlist h3{font-size:22px}
+.nlist .by{display:block;font:400 13px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:6px;letter-spacing:0}
+.nlist .tag{display:inline-block;font:500 12px "Noto Sans KR",sans-serif;background:var(--blush);color:var(--red);padding:2px 10px;margin-right:10px;vertical-align:middle}
+.nlist .arr{color:var(--soft);transition:transform .2s;font-size:18px}
+.nlist details[open] .arr{transform:rotate(180deg)}
+.nlist .body{padding:0 4px 28px calc(120px + 32px);color:var(--soft);white-space:pre-wrap;max-width:calc(120px + 32px + 70ch)}
+.nlist .tools{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.nbtn{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:10px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.nbtn:hover{background:var(--ink);color:var(--bg)}
+.nbtn.red{background:var(--red);border-color:var(--red);color:#fff}
+.nbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.nform{display:grid;gap:12px;background:var(--alt);border:1px solid var(--line);padding:20px;margin-bottom:28px}
+.nform label{font-size:13px;color:var(--soft);display:grid;gap:6px}
+.nform input[type=text],.nform textarea{font:16px "Noto Sans KR",sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.nform textarea{min-height:120px;resize:vertical}
+.nform .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.nform .chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.nform .chk input{width:20px;height:20px;accent-color:var(--red)}
+.soc{white-space:normal;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);color:var(--ink)}
+.like{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:400 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.like b{font-size:17px;color:var(--soft);font-weight:400;line-height:1}
+.like[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--blush)}
+.like[aria-pressed=true] b{color:var(--red)}
+.like:focus-visible,.cform button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.cl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.cl li{border:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px 12px;font-size:15px}
+.cl .cn{font-weight:500;font-size:14px}
+.cl .cn small{font-weight:300;color:var(--soft);margin-left:8px;font-size:12px}
+.cl .ct{grid-column:1;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.cl .ca{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.cbtn{font:400 13px "Noto Sans KR",sans-serif;border:0;background:transparent;color:var(--soft);cursor:pointer;min-height:32px;padding:4px 8px;border-radius:4px}
+.cbtn:hover{background:var(--alt);color:var(--ink)}
+.cbtn.on{color:var(--red)}
+.cbtn:focus-visible{outline:2px solid var(--red)}
+.cl .gone{color:var(--soft);font-style:italic}
+.rp{list-style:none;margin:8px 0 0;padding:4px 0 4px 18px;border-left:2px solid var(--blush);display:grid;gap:10px;grid-column:1/-1}
+.rp .cm{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.rform{margin-top:4px}
+.cl .cx{grid-row:1/3;grid-column:2;align-self:start;font:13px "Noto Sans KR",sans-serif;border:0;background:transparent;color:var(--soft);cursor:pointer;min-height:32px;text-decoration:underline}
+.cform{display:flex;gap:8px;margin-top:16px}
+.cform input{flex:1;font:16px "Noto Sans KR",sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.cform input:focus{outline:2px solid var(--red);outline-offset:-1px}
+.cform button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.cmsg{font-size:13px;color:var(--soft);margin:8px 0 0}
+.nlist .cnt{display:block;font:400 13px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:4px;letter-spacing:0}
+.nempty{padding:48px 0;color:var(--soft);text-align:center}
+@media(max-width:700px){.nlist summary{grid-template-columns:minmax(0,1fr) auto}.nlist .dt{grid-column:1/-1;font-size:22px}.nlist .dt small{display:inline;margin:0 0 0 8px}.nlist .body{padding-left:4px}}
+</style>
+<section class="band" id="notice"><div class="wrap">
+  <div class="head"><div><h2>공지사항</h2><p class="lead">우리 반 아카이브 소식과 안내를 전해요. 제목을 누르면 내용이 펼쳐져요.</p></div><button class="nbtn" id="nNew" type="button" hidden>＋ 공지 쓰기</button></div>
+  <form class="nform" id="nForm" hidden>
+    <label>제목<input type="text" id="nTitle" maxlength="60" required></label>
+    <label>내용<textarea id="nBody" maxlength="2000"></textarea></label>
+    <div class="row"><label class="chk"><input type="checkbox" id="nPin"> 중요 공지로 맨 위에 고정</label><span><button class="nbtn" type="button" id="nCancel">취소</button> <button class="nbtn red" type="submit" id="nSave">올리기</button></span></div>
+    <p class="small" id="nMsg" style="margin:0"></p>
+  </form>
+  <ol class="nlist" id="nList"><li class="nempty">공지를 불러오는 중…</li></ol>
+</div></section>
+
+
+
+
+
+<style>
+.arch{background:var(--char);color:#fff}
+.arch h2{color:#fff}
+.arch .head::after{background:rgba(255,255,255,.15)}
+.arch .lead{color:rgba(255,255,255,.7)}
+.btn{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:10px 22px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.btn:hover{background:#9a0009;border-color:#9a0009}
+.btn:focus-visible,.chip:focus-visible{outline:2px solid #e0545c;outline-offset:2px}
+.btn.solid{background:#9a0009;border-color:#9a0009}
+.btn.solid:hover{background:#7a0007}
+.albums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:36px}
+.alb{position:relative;aspect-ratio:4/3;border:0;padding:0;cursor:pointer;overflow:hidden;background:#1f2327;color:#fff;text-align:left;font-family:"Noto Sans KR",sans-serif}
+.alb img,.alb svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.alb:hover img,.alb:hover svg{transform:scale(1.04)}
+.alb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,12,14,.85))}
+.alb span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.alb b{display:block;font:800 clamp(20px,2vw,26px)/1.2 "Nanum Myeongjo",serif}
+.alb small{font-size:13px;opacity:.8}
+.alb[aria-pressed=true]{outline:3px solid #e0545c;outline-offset:3px}
+.alb:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ahead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.ahead h3{font-size:28px;color:#fff}
+.ahead span{color:rgba(255,255,255,.65);font-size:14px}
+@media(max-width:760px){.albums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{font:400 14px "Noto Sans KR",sans-serif;min-height:40px;padding:6px 16px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.8);cursor:pointer;border-radius:999px}
+.chip[aria-pressed=true]{background:#fff;color:#2b3035;border-color:#fff}
+.chip small{opacity:.6;margin-left:4px}
+.up{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:12px;align-items:end;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:18px;margin-bottom:28px}
+.up label{font-size:13px;color:rgba(255,255,255,.7);display:grid;gap:6px}
+.up input,.up select{font:16px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 12px;background:#1f2327;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.up input[type=file]{padding:8px}
+.up .msg{grid-column:1/-1;font-size:14px;color:rgba(255,255,255,.75);margin:0}
+@media(max-width:860px){.up{grid-template-columns:1fr 1fr}.up .f{grid-column:1/-1}}
+@media(max-width:480px){.up{grid-template-columns:1fr}}
+.grid{columns:4 220px;column-gap:12px}
+.grid button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#1f2327;cursor:zoom-in;break-inside:avoid;position:relative;overflow:hidden}
+.grid img{display:block;width:100%;height:auto;transition:transform .4s}
+.grid button:hover img{transform:scale(1.03)}
+.grid button:focus-visible{outline:2px solid #e0545c;outline-offset:2px}
+.grid .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(10,12,14,.8));color:#fff;font-size:13px;text-align:left;opacity:0;transition:opacity .2s}
+.grid button:hover .cap,.grid button:focus-visible .cap{opacity:1}
+.empty{border:1px dashed rgba(255,255,255,.25);padding:56px 24px;text-align:center;color:rgba(255,255,255,.7)}
+.empty b{display:block;font:700 24px "Nanum Myeongjo",serif;color:#fff;margin-bottom:6px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,11,13,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.lb[hidden]{display:none}
+.lb .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,12px)}
+.lb .stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:0 max(2vw,8px);min-height:0}
+.lb img{max-width:100%;max-height:100%;margin:auto;display:block;object-fit:contain;min-height:0}
+.lb .imgbox{height:100%;display:grid;min-height:0}
+.lb .nav{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.lb .nav:hover{background:#9a0009;border-color:#9a0009}
+.lb .info{padding:14px max(3vw,12px) 22px;text-align:center}
+.lb .info b{font:700 20px "Nanum Myeongjo",serif;display:block}
+.lb .info span{font-size:14px;color:rgba(255,255,255,.65)}
+.confirm{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+@media(max-width:600px){.lb .stage{grid-template-columns:minmax(0,1fr)}.lb .nav{display:none}}
+</style>
+<section class="band arch" id="archive"><div class="wrap">
+  <div class="head"><div><h2>아카이브</h2><p class="lead">주제별 사진첩에 우리 반 사진을 모아 둬요. 사진첩을 고르고, 사진을 누르면 크게 볼 수 있어요.</p></div><button class="btn" id="openUp" type="button" hidden>＋ 사진 올리기</button></div>
+  <form class="up" id="up" hidden>
+    <label class="f">사진 (여러 장 선택 가능)<input id="upFile" type="file" accept="image/*" multiple required></label>
+    <label>설명<input id="upCap" maxlength="40" placeholder="예: 체육대회 계주"></label>
+    <label>사진첩<select id="upMon"></select></label>
+    <button class="btn solid" type="submit" id="upGo">올리기</button>
+    <p class="msg" id="upMsg">올린 사진은 이 페이지를 볼 수 있는 사람 모두에게 보여요.</p>
+  </form>
+  <div class="albums" id="chips" role="group" aria-label="사진첩 고르기"></div>
+  <div class="ahead"><h3 id="aTitle"></h3><span id="aCount"></span></div>
+  <div id="gallery"><div class="empty"><b>사진첩을 여는 중…</b>잠시만 기다려 주세요.</div></div>
+</div></section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="top"><span id="lbCount" class="small" style="color:rgba(255,255,255,.7)"></span><span><span id="lbDel"></span> <button class="btn" id="lbClose" type="button">닫기 ✕</button></span></div>
+  <div class="stage"><button class="nav" id="lbPrev" type="button" aria-label="이전 사진">‹</button><div class="imgbox"><img id="lbImg" alt=""></div><button class="nav" id="lbNext" type="button" aria-label="다음 사진">›</button></div>
+  <div class="info"><b id="lbCap"></b><span id="lbMon"></span><span id="lbBy"></span></div>
+</div>
+
+
+
+<style>
+.reg{position:fixed;inset:0;z-index:30;background:rgba(10,11,13,.7);display:grid;place-items:center;padding:16px}
+.reg[hidden]{display:none}
+.rbox{background:var(--bg);color:var(--ink);width:min(720px,100%);max-height:calc(100% - 16px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-top:4px solid #9a0009}
+.rtop{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:22px 22px 14px}
+.rtop h3{font-size:26px}
+.rtop p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.rlist{overflow:auto;padding:4px 22px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+.ri{display:flex;gap:4px}
+.ri button[data-n]{flex:1;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 15px "Noto Sans KR",sans-serif;cursor:pointer;text-align:left}
+.ri button[data-n] i{font-style:normal;font:700 13px "Nanum Myeongjo",serif;color:var(--red);min-width:1.6em}
+.ri button[data-n] small{margin-left:auto;font-size:11px;color:var(--soft)}
+.ri button[data-n]:hover:not(:disabled){border-color:var(--red)}
+.ri button[data-n]:disabled{opacity:.45;cursor:not-allowed}
+.ri.pick button[data-n]{border-color:#9a0009;background:var(--blush)}
+.ri.me button[data-n]{background:#9a0009;color:#fff;border-color:#9a0009}
+.ri.me button[data-n] i,.ri.me button[data-n] small{color:#fff}
+.ri .rel{font:12px "Noto Sans KR",sans-serif;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;padding:0 8px}
+.ract{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px 20px;border-top:1px solid var(--line);font-size:14px}
+.rbtn{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:10px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.rbtn.red{background:#9a0009;border-color:#9a0009;color:#fff}
+.rcode{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rcode input,.radm input{font:500 20px "Noto Sans KR",sans-serif;letter-spacing:.4em;width:7.2em;text-align:center;padding:8px 6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.rcode input:focus,.radm input:focus{outline:2px solid var(--red);outline-offset:-1px}
+.radm{border-top:1px solid var(--line);padding:14px 22px 18px;background:var(--alt);display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px}
+.radm b{font-weight:500}
+.rbtn:focus-visible,.ri button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+<div class="reg" id="reg" hidden role="dialog" aria-modal="true" aria-labelledby="regTitle">
+  <div class="rbox">
+    <div class="rtop"><div><h3 id="regTitle">우리 반 멤버 등록</h3><p id="regHead"></p></div><button class="rbtn" id="regClose" type="button">닫기 ✕</button></div>
+    <div class="rlist" id="regList"></div>
+    <div><div class="ract" id="regAct"></div><p class="small" id="regMsg" style="margin:0;padding:0 22px 16px"></p><div class="radm" id="regAdm" hidden></div></div>
+  </div>
+</div>
+
+<div class="reg" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="rbox" style="grid-template-rows:auto auto">
+    <div class="rtop"><div><h3 id="helpTitle">로그인이 안 될 때</h3><p>이 홈페이지는 Claude 계정으로 로그인한 상태에서만 등록과 사진 보기가 돼요.</p></div><button class="rbtn" id="helpClose" type="button">닫기 ✕</button></div>
+    <ol style="margin:0;padding:4px 22px 24px 44px;display:grid;gap:10px;font-size:15px">
+      <li><b>카카오톡 안에서 열었다면</b> 오른쪽 아래(또는 위) 메뉴에서 <b>‘다른 브라우저로 열기’</b>를 눌러 Safari나 Chrome으로 열어 주세요. 카톡 안의 브라우저에서는 로그인이 잘 안 이어져요.</li>
+      <li>그 브라우저에서 <b>claude.ai</b>에 들어가 로그인해 주세요. 이미 로그인되어 있으면 이 단계는 넘어가도 돼요.</li>
+      <li>로그인한 뒤 <b>이 홈페이지 링크를 다시 열면</b> 오른쪽 위에 ‘등록하기’가 보여요.</li>
+    </ol>
+  </div>
+</div>
+
+<style>
+footer{background:var(--char2);color:rgba(255,255,255,.75);padding:56px max(5vw,16px) 40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+footer b{display:block;font:800 clamp(26px,3vw,36px) "Nanum Myeongjo",serif;color:#fff;margin-bottom:6px}
+footer .line{width:100%;height:1px;background:rgba(255,255,255,.12);margin-top:10px}
+</style>
+<footer><div class="wrap">
+  <div><b>제작 중</b>2025학년도 2학년 3반 · 2025.3.4 — 2026.1.9</div>
+  <a href="#top" style="color:#fff;font-size:14px">맨 위로 ↑</a>
+  <div class="line"></div>
+  <div class="small" style="color:rgba(255,255,255,.55)">이 아카이브는 우리 반 친구들을 위해 만들어졌어요.</div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const rows=document.getElementById('rows');
+let d='';
+[[260,690,.7],[560,690,.7],[860,690,.7],[1160,690,.7],[160,800,1],[520,800,1],[880,800,1],[1240,800,1]].forEach(([x,y,s])=>{d+=`<use href="#desk" transform="translate(${x},${y}) scale(${s})"/>`});
+rows.innerHTML=d;
+
+
+
+
+
+const ROSTER=[[3,'김나현'],[5,'김지안'],[6,'김지유'],[7,'김지윤'],[8,'김태연'],[9,'김하람'],[10,'남궁호용'],[11,'문주선'],[12,'박민경'],[13,'박서준'],[14,'박예진'],[15,'박유빈'],[17,'박채민'],[18,'서담원'],[19,'양다인'],[20,'육연수'],[21,'윤지민'],[22,'이승훈'],[23,'이준수'],[25,'임성은'],[26,'정다영'],[27,'정유경'],[28,'정택윤'],[29,'천사랑'],[30,'최수영'],[31,'최유린'],[33,'최윤서'],[34,'하윤서'],[35,'한주희'],[36,'허나영']];
+const RN=Object.fromEntries(ROSTER);
+let regBy={},members={};
+
+/* ---------- 아카이브 ---------- */
+const ALBUMS=[['일상','#3b4248','#23282c'],['수학여행','#c58a5c','#6e4027'],['체육대회','#9a0009','#5b0006'],['시상식','#b8913f','#6b5220']];
+const albOf=p=>ALBUMS.some(a=>a[0]===p.album)?p.album:'일상';
+const $=id=>document.getElementById(id);
+let myId=null,userNs=null,isAdmin=false,regDb=null,regPick=null,regMsg='';
+const labelUid=uid=>members[uid]?`${members[uid]}번 ${RN[members[uid]]}`:'';
+const nameOf=async ids=>{const out={};ids=[...new Set(ids.filter(Boolean))];if(!ids.length)return out;const rest=[];ids.forEach(i=>{const l=labelUid(i);if(l)out[i]=l;else rest.push(i)});if(rest.length){try{const u=userNs||await claude.use('user');if(u){const ps=await u.profiles(rest);rest.forEach(i=>{out[i]=(ps&&ps[i]&&ps[i].name)||''})}}catch(_){}}return out};
+const fillNames=async root=>{const els=[...root.querySelectorAll('[data-uid]')].filter(e=>e.dataset.uid);if(!els.length)return;const m=await nameOf(els.map(e=>e.dataset.uid));els.forEach(e=>{e.textContent='작성 · '+(m[e.dataset.uid]||'알 수 없음')})};
+const whoEl=()=>$('who');
+const setWho=(icon,text,clickable)=>{const w=whoEl();if(!w)return;let el=w;if(clickable&&w.tagName!=='BUTTON'){el=document.createElement('button');el.type='button';el.className='who';el.id='who';el.innerHTML='<i aria-hidden="true"></i><span></span>';el.addEventListener('click',openReg);w.replaceWith(el)}el.querySelector('i').textContent=icon;el.querySelector('span').textContent=text};
+const updateWho=()=>{if(!myId)return;const n=members[myId];if(n)setWho(RN[n].slice(-2,-1)||RN[n][0],RN[n]+'님',true);else setWho('+','등록하기',true)};
+const reg=$('reg'),regList=$('regList');
+const renderReg=()=>{
+ const mine=members[myId];
+ $('regHead').textContent=mine?`${mine}번 ${RN[mine]}(으)로 등록되어 있어요`:'명단에서 내 이름을 골라 주세요';
+ regList.innerHTML=ROSTER.map(([n,nm])=>{const by=regBy[n],me=by===myId,taken=by&&!me,pick=regPick===n;return `<div class="ri${me?' me':''}${pick?' pick':''}"><button type="button" data-n="${n}" ${taken?'disabled':''} aria-pressed="${pick}"><i>${n}</i>${esc(nm)}${me?'<small>나</small>':taken?'<small>등록됨</small>':''}</button>${taken&&isAdmin?`<button type="button" class="rel" data-rel="${n}" title="등록 해제">해제</button>`:''}</div>`}).join('');
+ const act=$('regAct');
+ if(regPick&&regPick!==mine){const need=!isAdmin&&!mine;act.innerHTML=`<span><b>${regPick}번 ${esc(RN[regPick])}</b>(으)로 등록할까요?</span><span class="rcode">${need?`<label for="regCode">반 코드</label><input id="regCode" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="반 코드 4자리">`:''}<button class="rbtn red" type="button" id="regYes">${mine?'이 이름으로 바꾸기':'등록하기'}</button></span>`;const ci=$('regCode');if(ci){ci.value=codeDraft;ci.addEventListener('input',()=>{ci.value=ci.value.replace(/\D/g,'').slice(0,4);codeDraft=ci.value})}}
+ else if(mine)act.innerHTML=`<span>다른 이름을 누르면 바꿀 수 있어요.</span><button class="rbtn" type="button" id="regOff">등록 취소</button>`;
+ else act.innerHTML='<span>이름을 누르면 선택돼요. 한 이름은 한 사람만 등록할 수 있어요.</span>';
+ $('regMsg').textContent=regMsg;
+ const adm=$('regAdm');adm.hidden=!isAdmin;
+ if(isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<span><b>관리자</b> · 반 코드 <span id="codeState"></span></span><span class="rcode"><input id="newCode" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="새 반 코드 4자리"><button class="rbtn" type="button" id="saveCode">코드 저장</button></span>`;
+  $('newCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
+  $('saveCode').addEventListener('click',async()=>{const v=$('newCode').value;if(!/^\d{4}$/.test(v)){regMsg='코드는 숫자 4자리로 정해 주세요.';renderReg();return}
+   try{const salt=Math.random().toString(36).slice(2,10);await regDb.collection('settings').doc('reg').set({salt,hash:await hashCode(salt,v),at:Date.now()});$('newCode').value='';regMsg='반 코드를 저장했어요. 친구들에게 직접 알려 주세요.'}catch(_){regMsg='코드를 저장하지 못했어요.'}renderReg()})}
+ if(isAdmin&&$('codeState'))$('codeState').textContent=regCfg&&regCfg.hash?'설정됨':'아직 없음 (코드를 정해야 친구들이 등록할 수 있어요)';
+};
+let regCfg=null,codeDraft='',codeFails=0,codeLockUntil=0;
+const hashCode=async(salt,v)=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('class23:'+salt+':'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){let h=5381;for(const c of 'class23:'+salt+':'+v)h=((h*33)^c.charCodeAt(0))>>>0;return 'f'+h.toString(16)}};
+function openReg(){regPick=null;regMsg='';codeDraft='';reg.hidden=false;document.body.style.overflow='hidden';renderReg();$('regClose').focus()}
+const closeReg=()=>{reg.hidden=true;document.body.style.overflow=''};
+$('regClose').addEventListener('click',closeReg);
+$('helpClose').addEventListener('click',()=>{$('help').hidden=true;document.body.style.overflow=''});
+$('help').addEventListener('click',e=>{if(e.target.id==='help'){$('help').hidden=true;document.body.style.overflow=''}});
+reg.addEventListener('click',e=>{if(e.target===reg)closeReg()});
+document.addEventListener('keydown',e=>{if(!reg.hidden&&e.key==='Escape')closeReg()});
+regList.addEventListener('click',async e=>{
+ const r=e.target.closest('[data-rel]');
+ if(r){const n=+r.dataset.rel,uid=regBy[n];if(!uid)return;try{await regDb.collection('members').doc(uid).delete();regMsg=`${n}번 등록을 해제했어요.`}catch(_){regMsg='해제하지 못했어요.'}renderReg();return}
+ const b=e.target.closest('[data-n]');if(!b||b.disabled)return;regPick=+b.dataset.n;regMsg='';renderReg();
+});
+$('regAct').addEventListener('click',async e=>{
+ if(e.target.id==='regYes'){const n=regPick;if(regBy[n]&&regBy[n]!==myId){regMsg='방금 다른 사람이 등록했어요.';renderReg();return}
+  if(!isAdmin&&!members[myId]){
+   if(!regCfg||!regCfg.hash){regMsg='아직 반 코드가 정해지지 않아서 등록할 수 없어요. 지민이에게 물어봐 주세요.';renderReg();return}
+   if(Date.now()<codeLockUntil){regMsg=`코드를 여러 번 틀렸어요. ${Math.ceil((codeLockUntil-Date.now())/1000)}초 뒤에 다시 해 주세요.`;renderReg();return}
+   if(!/^\d{4}$/.test(codeDraft)){regMsg='반 코드 4자리를 입력해 주세요.';renderReg();return}
+   if(await hashCode(regCfg.salt,codeDraft)!==regCfg.hash){codeFails++;codeDraft='';if(codeFails>=5){codeLockUntil=Date.now()+60000;codeFails=0;regMsg='코드를 5번 틀려서 1분 동안 잠겼어요.'}else regMsg=`코드가 맞지 않아요. (${codeFails}/5)`;renderReg();return}
+  }
+  codeDraft='';e.target.disabled=true;try{await regDb.collection('members').doc(myId).set({num:n,at:Date.now()});regPick=null;regMsg='등록됐어요! 이제 공지와 사진에 이 이름이 표시돼요.'}catch(_){regMsg='등록하지 못했어요. 이 페이지를 볼 수만 있는 권한이면 등록이 막혀 있어요. 공유한 사람에게 권한을 받아 주세요.'}renderReg()}
+ if(e.target.id==='regOff'){try{await regDb.collection('members').doc(myId).delete();regMsg='등록을 취소했어요.'}catch(_){regMsg='취소하지 못했어요.'}renderReg()}
+});
+(async()=>{
+ const t=setTimeout(()=>{if(!myId)setGuest()},10000);
+ const setGuest=()=>{const w=whoEl();if(!w)return;const a=document.createElement('button');a.type='button';a.className='who';a.id='who';a.innerHTML='<i aria-hidden="true">?</i><span>로그인 방법</span>';a.addEventListener('click',()=>{$('help').hidden=false;document.body.style.overflow='hidden';$('helpClose').focus()});w.replaceWith(a)};
+ const u=await claude.use('user');userNs=u;
+ if(!u){clearTimeout(t);setGuest();return}
+ try{myId=await u.id()}catch(_){myId=null}
+ clearTimeout(t);
+ if(!myId){setGuest();return}
+ try{isAdmin=!!(await u.canEdit())}catch(_){}
+ setWho('·','확인 중…',false);
+ const db=await claude.use('db');regDb=db;
+ if(!db){setWho('+','등록하기',true);membersLoaded=true;render();return}
+ db.collection('settings').onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==='reg');regCfg=d?d.data():null;if(!reg.hidden)renderReg()},()=>{});
+ db.collection('members').onSnapshot(snap=>{
+  members={};regBy={};
+  [...snap.docs].sort((a,b)=>(a.data().at||0)-(b.data().at||0)).forEach(d=>{const x=d.data();if(RN[x.num]&&!regBy[x.num]){members[d.id]=x.num;regBy[x.num]=d.id}});
+  updateWho();membersLoaded=true;render();
+  if(!reg.hidden)renderReg();
+  if(typeof nRender==='function'&&notices.length)nRender();
+ },()=>{setWho('+','등록하기',true);membersLoaded=true;render()});
+})();
+const gal=$('gallery'),chips=$('chips');
+let photos=[],filter='일상',cur=-1,dbRef=null,canEdit=false,shown=[];
+$('upMon').innerHTML=ALBUMS.map(([m])=>`<option>${m}</option>`).join('');
+
+const renderChips=()=>{
+ chips.innerHTML=ALBUMS.map(([m,c1,c2],i)=>{const ps=photos.filter(p=>albOf(p)===m);const cov=ps[0];
+  const pic=cov?`<img src="/_blob/${encodeURIComponent(cov.asset)}" alt="" loading="lazy">`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ag${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="300" fill="url(#ag${i})"/><rect x="120" y="80" width="160" height="120" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/><circle cx="170" cy="120" r="14" fill="rgba(255,255,255,.3)"/><path d="M124 196l52-48 34 30 26-22 40 40z" fill="rgba(255,255,255,.25)"/></svg>`;
+  return `<button class="alb" type="button" data-m="${m}" aria-pressed="${m===filter}">${pic}<span><b>${m}</b><small>사진 ${ps.length}장</small></span></button>`}).join('');
+};
+let membersLoaded=false;
+const lockMsg=(t,sub,btn)=>{chips.innerHTML='';$('aTitle').textContent='';$('aCount').textContent='';$('openUp').hidden=true;$('up').hidden=true;gal.innerHTML=`<div class="empty"><b>${t}</b>${sub}${btn?'<br><button class="btn solid" type="button" id="goReg" style="margin-top:18px">등록하기</button>':''}</div>`};
+gal.addEventListener('click',e=>{if(e.target.id==='goReg')openReg()});
+const render=()=>{
+ if(!membersLoaded){lockMsg('확인 중…','등록 여부를 확인하고 있어요.',false);return}
+ if(!myId||!members[myId]){lockMsg('등록한 친구만 볼 수 있어요','오른쪽 위 ‘등록하기’에서 내 이름을 고르면 아카이브가 열려요.',!!myId);return}
+ $('openUp').hidden=!canEdit;
+ renderChips();
+ shown=photos.filter(p=>albOf(p)===filter);
+ $('aTitle').textContent=filter;$('aCount').textContent=`사진 ${shown.length}장`;
+ if(!shown.length){gal.innerHTML=`<div class="empty"><b>‘${filter}’ 사진첩이 비어 있어요</b>${canEdit?'위의 ‘사진 올리기’로 첫 사진을 넣어 보세요.':'사진이 올라오면 여기에 모여요.'}</div>`;return}
+ gal.innerHTML=`<div class="grid">${shown.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p.caption||'사진')} 크게 보기"><img src="/_blob/${encodeURIComponent(p.asset)}" alt="${esc(p.caption||'우리 반 사진')}" loading="lazy">${p.caption?`<span class="cap">${esc(p.caption)}</span>`:''}</button>`).join('')}</div>`;
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.alb');if(!b)return;filter=b.dataset.m;$('upMon').value=filter;render()});
+gal.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openLb(+b.dataset.i)});
+
+const lb=$('lb');
+const showLb=()=>{const p=shown[cur];if(!p)return;$('lbImg').src='/_blob/'+encodeURIComponent(p.asset);$('lbImg').alt=p.caption||'우리 반 사진';$('lbCap').textContent=p.caption||'';$('lbMon').textContent=albOf(p);$('lbBy').textContent='';if(p.by)nameOf([p.by]).then(m=>{if(shown[cur]===p)$('lbBy').textContent=' · 올린 사람 '+(m[p.by]||'알 수 없음')});$('lbCount').textContent=`${cur+1} / ${shown.length}`;
+ $('lbDel').innerHTML=canEdit?'<button class="btn" type="button" id="delBtn">삭제</button>':''};
+const openLb=i=>{cur=i;lb.hidden=false;document.body.style.overflow='hidden';showLb();$('lbClose').focus()};
+const closeLb=()=>{lb.hidden=true;document.body.style.overflow=''};
+const step=d=>{if(!shown.length)return;cur=(cur+d+shown.length)%shown.length;showLb()};
+$('lbClose').addEventListener('click',closeLb);$('lbPrev').addEventListener('click',()=>step(-1));$('lbNext').addEventListener('click',()=>step(1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('imgbox'))closeLb()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
+$('lbDel').addEventListener('click',async e=>{
+ if(e.target.id==='delBtn'){$('lbDel').innerHTML='<span class="confirm">정말 지울까요? <button class="btn solid" type="button" id="delYes">지우기</button><button class="btn" type="button" id="delNo">취소</button></span>';return}
+ if(e.target.id==='delNo'){showLb();return}
+ if(e.target.id==='delYes'){const p=shown[cur];try{await dbRef.collection('photos').doc(p.id).delete();const a=await claude.use('assets');if(a){try{await a.delete(p.asset)}catch(_){}}closeLb()}catch(err){$('lbDel').textContent='삭제하지 못했어요. 권한을 확인해 주세요.'}}
+});
+
+const shrink=file=>new Promise(res=>{
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)){res(file);return}
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{const m=2000,r=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>res(b||file),'image/jpeg',.86)};
+ img.onerror=()=>{URL.revokeObjectURL(url);res(file)};img.src=url;
+});
+$('openUp').addEventListener('click',()=>{const f=$('up');f.hidden=!f.hidden;$('upMon').value=filter;if(!f.hidden)$('upFile').focus()});
+$('up').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const files=[...$('upFile').files],cap=$('upCap').value.trim(),mon=$('upMon').value,msg=$('upMsg'),go=$('upGo');
+ if(!files.length)return;
+ const assets=await claude.use('assets');
+ if(!assets||!dbRef){msg.textContent='지금은 사진을 올릴 수 없어요. 이 페이지를 편집할 권한이 있는지 확인해 주세요.';return}
+ go.disabled=true;let ok=0;
+ for(let i=0;i<files.length;i++){
+  msg.textContent=`${files.length}장 중 ${i+1}번째 올리는 중…`;
+  try{const blob=await shrink(files[i]);const r=await assets.upload(blob);const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+   await dbRef.collection('photos').doc(id).set({asset:r.id,caption:cap,album:mon,at:Date.now(),by:myId||''});ok++}
+  catch(err){msg.textContent=`${i+1}번째 사진을 올리지 못했어요.`}
+ }
+ go.disabled=false;
+ if(ok){msg.textContent=`${ok}장을 올렸어요.`;$('up').reset();filter=mon;$('upMon').value=mon;render();}
+});
+
+(async()=>{
+ const timer=setTimeout(()=>{if(!dbRef||!photos.length)gal.innerHTML='<div class="empty"><b>사진첩을 불러오지 못했어요</b>로그인한 상태로 페이지를 다시 열어 주세요.</div>'},10000);
+ const db=await claude.use('db');
+ if(!db){clearTimeout(timer);gal.innerHTML='<div class="empty"><b>사진첩을 볼 수 없어요</b>Claude에 로그인한 상태에서 이 페이지를 열어 주세요.</div>';return}
+ dbRef=db;
+ const assets=await claude.use('assets');
+ canEdit=!!assets;
+ db.collection('photos').orderBy('at','desc').onSnapshot(snap=>{
+  clearTimeout(timer);
+  photos=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.asset);
+  render();if(!lb.hidden){cur=Math.min(cur,shown.length-1);if(cur<0)closeLb();else showLb()}
+ },err=>{clearTimeout(timer);gal.innerHTML='<div class="empty"><b>사진첩을 불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'});
+})();
+
+/* ---------- 공지사항 ---------- */
+const nList=$('nList'),nForm=$('nForm');
+let notices=[],nEdit=null,nDb=null,nCan=false,nDel=null;
+const fmt=t=>{const d=new Date(t);return [d.getFullYear(),`${d.getMonth()+1}.${d.getDate()}`]};
+const nRender=()=>{
+ if(!notices.length){nList.innerHTML=`<li class="nempty">아직 올라온 공지가 없어요.</li>`;return}
+ const list=[...notices].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at-a.at);
+ const fk0=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.fk:null;const opened=new Set([...nList.querySelectorAll('details[open]')].map(d=>d.dataset.id));nList.innerHTML=list.map(n=>{const [y,md]=fmt(n.at);return `<li><details data-id="${esc(n.id)}"${opened.has(n.id)||nOpenIds.has(n.id)?' open':''}><summary><span class="dt">${md}<small>${y}</small></span><h3>${n.pin?'<span class="tag">중요</span>':''}${esc(n.title)}<span class="by" data-uid="${esc(n.by||'')}">${n.by?'작성자 확인 중…':''}</span>${cntLine(n.id)}</h3><span class="arr" aria-hidden="true">⌄</span></summary><div class="body">${esc(n.body||'')}${socBlock(n.id)}${nCan?`<div class="tools" data-id="${esc(n.id)}">${nDel===n.id?'정말 지울까요? <button class="nbtn red" type="button" data-a="yes">지우기</button><button class="nbtn" type="button" data-a="no">취소</button>':'<button class="nbtn" type="button" data-a="edit">수정</button><button class="nbtn" type="button" data-a="del">삭제</button>'}</div>`:''}</div></details></li>`}).join('');
+ fillNames(nList);
+ nList.querySelectorAll('[data-fk]').forEach(i=>{i.value=drafts[i.dataset.fk]||''});
+ if(fk0){const el=nList.querySelector(`[data-fk="${CSS.escape(fk0)}"]`);if(el){el.focus();const L=el.value.length;try{el.setSelectionRange(L,L)}catch(_){}}}
+ nameOf(Object.values(comments).flat().map(c=>c.by)).then(m=>{nList.querySelectorAll('.cn[data-cuid]').forEach(e=>{e.firstChild.textContent=m[e.dataset.cuid]||'알 수 없음'})});
+};
+const nOpen=n=>{nEdit=n?n.id:null;nForm.hidden=false;$('nTitle').value=n?n.title:'';$('nBody').value=n?n.body||'':'';$('nPin').checked=!!(n&&n.pin);$('nSave').textContent=n?'수정 저장':'올리기';$('nMsg').textContent='';$('nTitle').focus()};
+$('nNew').addEventListener('click',()=>nOpen(null));
+$('nCancel').addEventListener('click',()=>{nForm.hidden=true;nEdit=null});
+nList.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const id=b.closest('.tools').dataset.id,a=b.dataset.a;
+ if(a==='edit'){nOpen(notices.find(n=>n.id===id));nForm.scrollIntoView({block:'center'})}
+ if(a==='del'){nDel=id;nRender();nList.querySelector(`.tools[data-id="${CSS.escape(id)}"]`)?.closest('details')?.setAttribute('open','')}
+ if(a==='no'){nDel=null;nRender()}
+ if(a==='yes'){try{await nDb.collection('notices').doc(id).delete();nDel=null}catch(err){b.closest('.tools').textContent='지우지 못했어요. 편집 권한을 확인해 주세요.'}}
+});
+nForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const title=$('nTitle').value.trim();if(!title||!nDb)return;
+ const old=nEdit?notices.find(n=>n.id===nEdit):null;
+ const id=nEdit||('n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+ $('nSave').disabled=true;
+ try{await nDb.collection('notices').doc(id).set({title,body:$('nBody').value.trim(),pin:$('nPin').checked,at:old?old.at:Date.now(),by:old&&old.by?old.by:(myId||'')});nForm.hidden=true;nEdit=null}
+ catch(err){$('nMsg').textContent='저장하지 못했어요. 이 페이지의 편집 권한이 있어야 공지를 쓸 수 있어요.'}
+ $('nSave').disabled=false;
+});
+(async()=>{
+ const timer=setTimeout(()=>{if(!nDb)nList.innerHTML='<li class="nempty">공지를 불러오지 못했어요. 로그인한 상태로 다시 열어 주세요.</li>'},10000);
+ const db=await claude.use('db');
+ if(!db){clearTimeout(timer);nList.innerHTML='<li class="nempty">Claude에 로그인한 상태에서 공지를 볼 수 있어요.</li>';return}
+ nDb=db;
+ const u=await claude.use('user');
+ try{nCan=u?!!(await u.canEdit()):false}catch(_){nCan=false}
+ $('nNew').hidden=!nCan;
+ db.collection('notices').onSnapshot(snap=>{clearTimeout(timer);notices=snap.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.title);nRender()},
+  err=>{clearTimeout(timer);nList.innerHTML='<li class="nempty">공지를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'});
+})();
+
+/* ---------- 좋아요 · 댓글 ---------- */
+let likes={},likeDocs={},comments={},cDocs={},drafts={},cMsg={},nOpenIds=new Set(),replyOpen=null;
+const myLikes=()=>Object.assign({},likeDocs[myId]||{});
+const cntLine=id=>{const l=(likes[id]||[]).length,c=(comments[id]||[]).length;return (l||c)?`<span class="cnt">♥ ${l} · 댓글 ${c}</span>`:''};
+const ago=t=>{const d=new Date(t);return `${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const ckey=c=>`c:${c.by}:${c.cid}`;
+const cItem=(c,id,isReply)=>{
+ const k=ckey(c),ls=likes[k]||[],mine=myId&&ls.includes(myId),rk=`${c.by}:${c.cid}`;
+ const acts=myId?`<span class="ca"><button class="cbtn${mine?' on':''}" type="button" data-x="clike" data-k="${esc(k)}" aria-pressed="${!!mine}">${mine?'♥':'♡'} ${ls.length||''}</button>${isReply?'':`<button class="cbtn" type="button" data-x="reply" data-k="${esc(rk)}">답글</button>`}${(c.by===myId||isAdmin)?`<button class="cbtn" type="button" data-x="cdel" data-by="${esc(c.by)}" data-cid="${esc(c.cid)}">삭제</button>`:''}</span>`:(ls.length?`<span class="ca"><span class="cbtn">♥ ${ls.length}</span></span>`:'');
+ return `<span class="cn" data-cuid="${esc(c.by)}">${esc(labelUid(c.by)||'…')}<small>${ago(c.at)}</small></span><span class="ct">${esc(c.text)}</span>${acts}`;
+};
+const socBlock=id=>{
+ const ls=likes[id]||[],mine=myId&&ls.includes(myId),cs=comments[id]||[];
+ const tops=cs.filter(c=>!c.parent),keys=new Set(tops.map(c=>`${c.by}:${c.cid}`)),kids={};
+ cs.filter(c=>c.parent).forEach(c=>{const pk=`${c.pby}:${c.parent}`;(kids[pk]=kids[pk]||[]).push(c)});
+ const orphan=Object.keys(kids).filter(k=>!keys.has(k));
+ const thread=(pk,head)=>{const rs=kids[pk]||[];const open=replyOpen===`${id}|${pk}`;
+  return `<li class="cm">${head}${(rs.length||open)?`<ul class="rp">${rs.map(r=>`<li class="cm">${cItem(r,id,true)}</li>`).join('')}${open?`<li><form class="cform rform" data-nid="${esc(id)}" data-pk="${esc(pk)}"><input data-fk="r:${esc(id)}|${esc(pk)}" maxlength="300" placeholder="답글 달기" aria-label="답글"><button type="submit">등록</button><button type="button" class="cbtn" data-x="rcancel">취소</button></form></li>`:''}</ul>`:''}</li>`};
+ return `<div class="soc" data-nid="${esc(id)}"><button class="like" type="button" data-x="like" aria-pressed="${!!mine}"><b>${mine?'♥':'♡'}</b>좋아요 ${ls.length}</button>
+<ul class="cl">${tops.map(c=>thread(`${c.by}:${c.cid}`,cItem(c,id,false))).join('')}${orphan.map(pk=>thread(pk,'<span class="ct gone">삭제된 댓글이에요</span>')).join('')}</ul>
+${myId?`<form class="cform" data-nid="${esc(id)}"><input data-fk="c:${esc(id)}" maxlength="300" placeholder="댓글 달기" aria-label="댓글"><button type="submit">등록</button></form>`:''}<p class="cmsg">${esc(cMsg[id]||'')}</p></div>`;
+};
+nList.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;if(d.open)nOpenIds.add(d.dataset.id);else nOpenIds.delete(d.dataset.id)},true);
+nList.addEventListener('input',e=>{const f=e.target.dataset.fk;if(f)drafts[f]=e.target.value});
+const socFail=(id,t)=>{cMsg[id]=t;nRender();setTimeout(()=>{cMsg[id]='';nRender()},5000)};
+const toggleLike=async(id,key,b)=>{const m=myLikes();if(m[key])delete m[key];else m[key]=Date.now();b.disabled=true;
+ try{await nDb.collection('likes').doc(myId).set(m)}catch(_){socFail(id,'좋아요를 누르지 못했어요. 보기만 가능한 권한이면 막혀 있어요.')}b.disabled=false};
+nList.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-x]');if(!b)return;
+ const id=b.closest('.soc').dataset.nid,x=b.dataset.x;
+ if(x==='rcancel'){replyOpen=null;nRender();return}
+ if(!nDb||!myId){socFail(id,'로그인한 상태에서 쓸 수 있어요.');return}
+ if(x==='like')toggleLike(id,id,b);
+ if(x==='clike')toggleLike(id,b.dataset.k,b);
+ if(x==='reply'){const k=`${id}|${b.dataset.k}`;replyOpen=replyOpen===k?null:k;nRender();if(replyOpen){const i=nList.querySelector(`[data-fk="r:${CSS.escape(k)}"]`);if(i)i.focus()}}
+ if(x==='cdel'){const by=b.dataset.by,cid=b.dataset.cid,items=Object.assign({},(cDocs[by]||{}));delete items[cid];
+  try{await nDb.collection('comments').doc(by).set({items})}catch(_){socFail(id,'댓글을 지우지 못했어요.')}}
+});
+nList.addEventListener('submit',async e=>{
+ const f=e.target.closest('.cform');if(!f)return;e.preventDefault();
+ const inp=f.querySelector('input'),id=f.dataset.nid,text=inp.value.trim(),fk=inp.dataset.fk;if(!text)return;
+ if(!nDb||!myId){socFail(id,'로그인한 상태에서 쓸 수 있어요.');return}
+ const items=Object.assign({},cDocs[myId]||{});const cid='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+ const item={notice:id,text,at:Date.now()};
+ if(f.dataset.pk){const i=f.dataset.pk.indexOf(':');const pby=f.dataset.pk.slice(0,i);const parent=f.dataset.pk.slice(i+1);item.pby=pby;item.parent=parent}
+ items[cid]=item;
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+ try{await nDb.collection('comments').doc(myId).set({items});drafts[fk]='';inp.value='';if(f.dataset.pk)replyOpen=null;nRender()}catch(_){socFail(id,'댓글을 올리지 못했어요. 보기만 가능한 권한이면 막혀 있어요.')}
+ btn.disabled=false;
+});
+(async()=>{
+ const db=await claude.use('db');if(!db)return;
+ db.collection('likes').onSnapshot(snap=>{likeDocs={};likes={};snap.docs.forEach(d=>{const x=d.data()||{};likeDocs[d.id]=x;Object.keys(x).forEach(n=>{(likes[n]=likes[n]||[]).push(d.id)})});nRender()},()=>{});
+ db.collection('comments').onSnapshot(snap=>{cDocs={};comments={};snap.docs.forEach(d=>{const it=(d.data()||{}).items||{};cDocs[d.id]=it;Object.entries(it).forEach(([cid,c])=>{if(c&&c.notice&&c.text)(comments[c.notice]=comments[c.notice]||[]).push({cid,by:d.id,text:c.text,at:c.at||0,parent:c.parent||'',pby:c.pby||''})})});Object.values(comments).forEach(a=>a.sort((x,y)=>x.at-y.at));nRender()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
