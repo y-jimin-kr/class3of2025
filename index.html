@@ -390,8 +390,8 @@ const albOf=p=>ALBUMS.some(a=>a[0]===p.album)?p.album:'일상';
 const $=id=>document.getElementById(id);
 /* ---------- 등록하기 (Supabase) ---------- */
 // ▼▼ Supabase 설정: 아래 두 줄에 내 프로젝트 값을 붙여 넣으세요 ▼▼
-const SB_URL='여기에_Project_URL';
-const SB_KEY='여기에_anon_key';
+const SB_URL='https://bgnxbkajoetoxoakwtip.supabase.co';
+const SB_KEY='sb_publishable_8Bj_UoGA7tIS0yRcESCt-g_ZdOq8e3k';
 // ▲▲ 여기까지 ▲▲
 let myId=null,userNs=null,isAdmin=false,regPick=null,regMsg='',codeDraft='',regBusy=false;
 const sb=(/^https:\/\//.test(SB_URL)&&SB_KEY.length>20&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
