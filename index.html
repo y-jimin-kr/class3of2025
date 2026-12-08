@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2학년 3반 아카이브(테스트)</title>
+<title>2학년 3반 아카이브</title>
 <meta name="claude:search" content="2025학년도 2학년 3반의 학급 아카이브 홈페이지. 어두운 차콜 배경과 진홍색 포인트, 명조체 제목을 쓴 국제학교 홈페이지 같은 고급스러운 디자인으로, 처음 온 사람을 위한 기본 사용법과 2단계 등록 안내, 좋아요와 댓글이 달리는 공지사항 게시판, 일상·수학여행·체육대회·시상식 주제별 사진첩, 반 명단에서 이름을 골라 등록하는 멤버 등록 기능이 있다. 졸업앨범이나 학급 연감 같은 기념 사이트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,8 +141,8 @@ nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
       <h3>엉성하지만 나름 2단계 보안</h3>
       <p>링크를 아는 사람만 들어올 수 있고, 아래 두 단계를 거쳐야 아카이브가 열려요.</p>
       <ol class="steps">
-        <li><i>1</i><b>Claude 로그인</b><small>Claude 계정으로 로그인한 상태로 열기</small></li>
-        <li><i>2</i><b>등록하기</b><small>오른쪽 위 ‘등록하기’에서 내 이름을 고르고 반 코드 4자리 입력</small></li>
+        <li><i>1</i><b>반 코드 받기</b><small>지민이에게 반 코드 4자리를 직접 받기</small></li>
+        <li><i>2</i><b>등록하기</b><small>오른쪽 위 ‘등록하기’에서 내 이름을 고르고 반 코드 입력</small></li>
         <li><i>✓</i><b>아카이브 열림</b><small>사진 보기·올리기, 좋아요·댓글 가능</small></li>
       </ol>
     </div>
@@ -365,8 +365,10 @@ footer .line{width:100%;height:1px;background:rgba(255,255,255,.12);margin-top:1
   <div class="small" style="color:rgba(255,255,255,.55)">이 아카이브는 우리 반 친구들을 위해 만들어졌어요.</div>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
+const claude=window.claude||{use:async()=>null};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const rows=document.getElementById('rows');
@@ -386,76 +388,69 @@ let regBy={},members={};
 const ALBUMS=[['일상','#3b4248','#23282c'],['수학여행','#c58a5c','#6e4027'],['체육대회','#9a0009','#5b0006'],['시상식','#b8913f','#6b5220']];
 const albOf=p=>ALBUMS.some(a=>a[0]===p.album)?p.album:'일상';
 const $=id=>document.getElementById(id);
-let myId=null,userNs=null,isAdmin=false,regDb=null,regPick=null,regMsg='';
+/* ---------- 등록하기 (Supabase) ---------- */
+// ▼▼ Supabase 설정: 아래 두 줄에 내 프로젝트 값을 붙여 넣으세요 ▼▼
+const SB_URL='여기에_Project_URL';
+const SB_KEY='여기에_anon_key';
+// ▲▲ 여기까지 ▲▲
+let myId=null,userNs=null,isAdmin=false,regPick=null,regMsg='',codeDraft='',regBusy=false;
+const sb=(/^https:\/\//.test(SB_URL)&&SB_KEY.length>20&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+const TK='class23-token';
+let token=null;try{token=localStorage.getItem(TK)}catch(_){}
+const saveTok=t=>{token=t;try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(_){}};
 const labelUid=uid=>members[uid]?`${members[uid]}번 ${RN[members[uid]]}`:'';
-const nameOf=async ids=>{const out={};ids=[...new Set(ids.filter(Boolean))];if(!ids.length)return out;const rest=[];ids.forEach(i=>{const l=labelUid(i);if(l)out[i]=l;else rest.push(i)});if(rest.length){try{const u=userNs||await claude.use('user');if(u){const ps=await u.profiles(rest);rest.forEach(i=>{out[i]=(ps&&ps[i]&&ps[i].name)||''})}}catch(_){}}return out};
-const fillNames=async root=>{const els=[...root.querySelectorAll('[data-uid]')].filter(e=>e.dataset.uid);if(!els.length)return;const m=await nameOf(els.map(e=>e.dataset.uid));els.forEach(e=>{e.textContent='작성 · '+(m[e.dataset.uid]||'알 수 없음')})};
+const nameOf=async ids=>{const out={};ids.forEach(i=>{out[i]=labelUid(i)});return out};
+const fillNames=async root=>{const els=[...root.querySelectorAll('[data-uid]')].filter(e=>e.dataset.uid);const m=await nameOf(els.map(e=>e.dataset.uid));els.forEach(e=>{e.textContent='작성 · '+(m[e.dataset.uid]||'알 수 없음')})};
 const whoEl=()=>$('who');
-const setWho=(icon,text,clickable)=>{const w=whoEl();if(!w)return;let el=w;if(clickable&&w.tagName!=='BUTTON'){el=document.createElement('button');el.type='button';el.className='who';el.id='who';el.innerHTML='<i aria-hidden="true"></i><span></span>';el.addEventListener('click',openReg);w.replaceWith(el)}el.querySelector('i').textContent=icon;el.querySelector('span').textContent=text};
-const updateWho=()=>{if(!myId)return;const n=members[myId];if(n)setWho(RN[n].slice(-2,-1)||RN[n][0],RN[n]+'님',true);else setWho('+','등록하기',true)};
+const setWho=(icon,text)=>{const w=whoEl();if(!w)return;let el=w;if(w.tagName!=='BUTTON'){el=document.createElement('button');el.type='button';el.className='who';el.id='who';el.innerHTML='<i aria-hidden="true"></i><span></span>';el.addEventListener('click',openReg);w.replaceWith(el)}el.querySelector('i').textContent=icon;el.querySelector('span').textContent=text};
+const updateWho=()=>{const n=members.me;if(n)setWho(RN[n].slice(-2,-1)||RN[n][0],RN[n]+'님');else setWho('+','등록하기')};
 const reg=$('reg'),regList=$('regList');
 const renderReg=()=>{
- const mine=members[myId];
- $('regHead').textContent=mine?`${mine}번 ${RN[mine]}(으)로 등록되어 있어요`:'명단에서 내 이름을 골라 주세요';
- regList.innerHTML=ROSTER.map(([n,nm])=>{const by=regBy[n],me=by===myId,taken=by&&!me,pick=regPick===n;return `<div class="ri${me?' me':''}${pick?' pick':''}"><button type="button" data-n="${n}" ${taken?'disabled':''} aria-pressed="${pick}"><i>${n}</i>${esc(nm)}${me?'<small>나</small>':taken?'<small>등록됨</small>':''}</button>${taken&&isAdmin?`<button type="button" class="rel" data-rel="${n}" title="등록 해제">해제</button>`:''}</div>`}).join('');
+ const mine=members.me;
+ $('regHead').textContent=mine?`${mine}번 ${RN[mine]}(으)로 등록되어 있어요`:'명단에서 내 이름을 고르고 반 코드를 입력해 주세요';
+ regList.innerHTML=ROSTER.map(([n,nm])=>{const by=regBy[n],me=by==='me',taken=by&&!me,pick=regPick===n;return `<div class="ri${me?' me':''}${pick?' pick':''}"><button type="button" data-n="${n}" ${(taken||mine)?'disabled':''} aria-pressed="${pick}"><i>${n}</i>${esc(nm)}${me?'<small>나</small>':taken?'<small>등록됨</small>':''}</button></div>`}).join('');
  const act=$('regAct');
- if(regPick&&regPick!==mine){const need=!isAdmin&&!mine;act.innerHTML=`<span><b>${regPick}번 ${esc(RN[regPick])}</b>(으)로 등록할까요?</span><span class="rcode">${need?`<label for="regCode">반 코드</label><input id="regCode" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="반 코드 4자리">`:''}<button class="rbtn red" type="button" id="regYes">${mine?'이 이름으로 바꾸기':'등록하기'}</button></span>`;const ci=$('regCode');if(ci){ci.value=codeDraft;ci.addEventListener('input',()=>{ci.value=ci.value.replace(/\D/g,'').slice(0,4);codeDraft=ci.value})}}
- else if(mine)act.innerHTML=`<span>다른 이름을 누르면 바꿀 수 있어요.</span><button class="rbtn" type="button" id="regOff">등록 취소</button>`;
+ if(!sb)act.innerHTML='<span>등록 기능이 아직 연결되지 않았어요. 관리자가 설정을 마치면 열려요.</span>';
+ else if(mine)act.innerHTML=`<span>다른 이름으로 바꾸려면 먼저 등록을 취소해 주세요.</span><button class="rbtn" type="button" id="regOff">등록 취소</button>`;
+ else if(regPick){act.innerHTML=`<span><b>${regPick}번 ${esc(RN[regPick])}</b>(으)로 등록할까요?</span><span class="rcode"><label for="regCode">반 코드</label><input id="regCode" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="반 코드 4자리"><button class="rbtn red" type="button" id="regYes">등록하기</button></span>`;const ci=$('regCode');ci.value=codeDraft;ci.addEventListener('input',()=>{ci.value=ci.value.replace(/\D/g,'').slice(0,4);codeDraft=ci.value});ci.addEventListener('keydown',e=>{if(e.key==='Enter')$('regYes').click()})}
  else act.innerHTML='<span>이름을 누르면 선택돼요. 한 이름은 한 사람만 등록할 수 있어요.</span>';
  $('regMsg').textContent=regMsg;
- const adm=$('regAdm');adm.hidden=!isAdmin;
- if(isAdmin&&!adm.dataset.ready){adm.dataset.ready='1';adm.innerHTML=`<span><b>관리자</b> · 반 코드 <span id="codeState"></span></span><span class="rcode"><input id="newCode" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="새 반 코드 4자리"><button class="rbtn" type="button" id="saveCode">코드 저장</button></span>`;
-  $('newCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
-  $('saveCode').addEventListener('click',async()=>{const v=$('newCode').value;if(!/^\d{4}$/.test(v)){regMsg='코드는 숫자 4자리로 정해 주세요.';renderReg();return}
-   try{const salt=Math.random().toString(36).slice(2,10);await regDb.collection('settings').doc('reg').set({salt,hash:await hashCode(salt,v),at:Date.now()});$('newCode').value='';regMsg='반 코드를 저장했어요. 친구들에게 직접 알려 주세요.'}catch(_){regMsg='코드를 저장하지 못했어요.'}renderReg()})}
- if(isAdmin&&$('codeState'))$('codeState').textContent=regCfg&&regCfg.hash?'설정됨':'아직 없음 (코드를 정해야 친구들이 등록할 수 있어요)';
+ $('regAdm').hidden=true;
 };
-let regCfg=null,codeDraft='',codeFails=0,codeLockUntil=0;
-const hashCode=async(salt,v)=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('class23:'+salt+':'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){let h=5381;for(const c of 'class23:'+salt+':'+v)h=((h*33)^c.charCodeAt(0))>>>0;return 'f'+h.toString(16)}};
-function openReg(){regPick=null;regMsg='';codeDraft='';reg.hidden=false;document.body.style.overflow='hidden';renderReg();$('regClose').focus()}
+const refresh=async()=>{
+ if(!sb)return;
+ try{
+  const t=await sb.rpc('taken_numbers');if(t.error)throw t.error;
+  let me=null;
+  if(token){const w=await sb.rpc('whoami',{p_token:token});if(!w.error&&w.data)me=+w.data;else if(!w.error)saveTok(null)}
+  members={};regBy={};
+  (t.data||[]).forEach(x=>{const n=typeof x==='object'?+Object.values(x)[0]:+x;if(RN[n])regBy[n]='x'});
+  if(me&&RN[me]){regBy[me]='me';members.me=me;myId='me'}else myId=null;
+ }catch(_){regMsg='등록 정보를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.'}
+ updateWho();membersLoaded=true;render();if(!reg.hidden)renderReg();
+};
+function openReg(){regPick=null;regMsg='';codeDraft='';reg.hidden=false;document.body.style.overflow='hidden';renderReg();$('regClose').focus();refresh()}
 const closeReg=()=>{reg.hidden=true;document.body.style.overflow=''};
 $('regClose').addEventListener('click',closeReg);
-$('helpClose').addEventListener('click',()=>{$('help').hidden=true;document.body.style.overflow=''});
-$('help').addEventListener('click',e=>{if(e.target.id==='help'){$('help').hidden=true;document.body.style.overflow=''}});
 reg.addEventListener('click',e=>{if(e.target===reg)closeReg()});
 document.addEventListener('keydown',e=>{if(!reg.hidden&&e.key==='Escape')closeReg()});
-regList.addEventListener('click',async e=>{
- const r=e.target.closest('[data-rel]');
- if(r){const n=+r.dataset.rel,uid=regBy[n];if(!uid)return;try{await regDb.collection('members').doc(uid).delete();regMsg=`${n}번 등록을 해제했어요.`}catch(_){regMsg='해제하지 못했어요.'}renderReg();return}
- const b=e.target.closest('[data-n]');if(!b||b.disabled)return;regPick=+b.dataset.n;regMsg='';renderReg();
-});
+regList.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;regPick=+b.dataset.n;regMsg='';renderReg();const ci=$('regCode');if(ci)ci.focus()});
 $('regAct').addEventListener('click',async e=>{
- if(e.target.id==='regYes'){const n=regPick;if(regBy[n]&&regBy[n]!==myId){regMsg='방금 다른 사람이 등록했어요.';renderReg();return}
-  if(!isAdmin&&!members[myId]){
-   if(!regCfg||!regCfg.hash){regMsg='아직 반 코드가 정해지지 않아서 등록할 수 없어요. 지민이에게 물어봐 주세요.';renderReg();return}
-   if(Date.now()<codeLockUntil){regMsg=`코드를 여러 번 틀렸어요. ${Math.ceil((codeLockUntil-Date.now())/1000)}초 뒤에 다시 해 주세요.`;renderReg();return}
-   if(!/^\d{4}$/.test(codeDraft)){regMsg='반 코드 4자리를 입력해 주세요.';renderReg();return}
-   if(await hashCode(regCfg.salt,codeDraft)!==regCfg.hash){codeFails++;codeDraft='';if(codeFails>=5){codeLockUntil=Date.now()+60000;codeFails=0;regMsg='코드를 5번 틀려서 1분 동안 잠겼어요.'}else regMsg=`코드가 맞지 않아요. (${codeFails}/5)`;renderReg();return}
-  }
-  codeDraft='';e.target.disabled=true;try{await regDb.collection('members').doc(myId).set({num:n,at:Date.now()});regPick=null;regMsg='등록됐어요! 이제 공지와 사진에 이 이름이 표시돼요.'}catch(_){regMsg='등록하지 못했어요. 이 페이지를 볼 수만 있는 권한이면 등록이 막혀 있어요. 공유한 사람에게 권한을 받아 주세요.'}renderReg()}
- if(e.target.id==='regOff'){try{await regDb.collection('members').doc(myId).delete();regMsg='등록을 취소했어요.'}catch(_){regMsg='취소하지 못했어요.'}renderReg()}
+ if(regBusy||!sb)return;
+ if(e.target.id==='regYes'){
+  if(!/^\d{4}$/.test(codeDraft)){regMsg='반 코드 4자리를 입력해 주세요.';renderReg();return}
+  regBusy=true;e.target.disabled=true;
+  const {data,error}=await sb.rpc('register',{p_num:regPick,p_code:codeDraft});
+  regBusy=false;codeDraft='';
+  if(error||!data){regMsg='등록하지 못했어요. 잠시 뒤 다시 시도해 주세요.';renderReg();return}
+  if(data.ok){saveTok(data.token);regPick=null;regMsg='등록됐어요! 이제 아카이브에 들어갈 수 있어요.';await refresh();return}
+  regMsg={wrong_code:'반 코드가 맞지 않아요.',taken:'이미 다른 사람이 등록한 이름이에요.',locked:'틀린 시도가 너무 많아서 잠시 잠겼어요. 10분 뒤에 다시 해 주세요.',bad_num:'명단에 없는 번호예요.'}[data.err]||'등록하지 못했어요.';
+  if(data.err==='taken')regPick=null;
+  await refresh();
+ }
+ if(e.target.id==='regOff'){regBusy=true;await sb.rpc('unregister',{p_token:token});regBusy=false;saveTok(null);regMsg='등록을 취소했어요.';await refresh()}
 });
-(async()=>{
- const t=setTimeout(()=>{if(!myId)setGuest()},10000);
- const setGuest=()=>{const w=whoEl();if(!w)return;const a=document.createElement('button');a.type='button';a.className='who';a.id='who';a.innerHTML='<i aria-hidden="true">?</i><span>로그인 방법</span>';a.addEventListener('click',()=>{$('help').hidden=false;document.body.style.overflow='hidden';$('helpClose').focus()});w.replaceWith(a)};
- const u=await claude.use('user');userNs=u;
- if(!u){clearTimeout(t);setGuest();return}
- try{myId=await u.id()}catch(_){myId=null}
- clearTimeout(t);
- if(!myId){setGuest();return}
- try{isAdmin=!!(await u.canEdit())}catch(_){}
- setWho('·','확인 중…',false);
- const db=await claude.use('db');regDb=db;
- if(!db){setWho('+','등록하기',true);membersLoaded=true;render();return}
- db.collection('settings').onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==='reg');regCfg=d?d.data():null;if(!reg.hidden)renderReg()},()=>{});
- db.collection('members').onSnapshot(snap=>{
-  members={};regBy={};
-  [...snap.docs].sort((a,b)=>(a.data().at||0)-(b.data().at||0)).forEach(d=>{const x=d.data();if(RN[x.num]&&!regBy[x.num]){members[d.id]=x.num;regBy[x.num]=d.id}});
-  updateWho();membersLoaded=true;render();
-  if(!reg.hidden)renderReg();
-  if(typeof nRender==='function'&&notices.length)nRender();
- },()=>{setWho('+','등록하기',true);membersLoaded=true;render()});
-})();
+(async()=>{await null;if(!sb){updateWho();membersLoaded=true;render();return}refresh()})();
 const gal=$('gallery'),chips=$('chips');
 let photos=[],filter='일상',cur=-1,dbRef=null,canEdit=false,shown=[];
 $('upMon').innerHTML=ALBUMS.map(([m])=>`<option>${m}</option>`).join('');
@@ -468,9 +463,11 @@ const renderChips=()=>{
 let membersLoaded=false;
 const lockMsg=(t,sub,btn)=>{chips.innerHTML='';$('aTitle').textContent='';$('aCount').textContent='';$('openUp').hidden=true;$('up').hidden=true;gal.innerHTML=`<div class="empty"><b>${t}</b>${sub}${btn?'<br><button class="btn solid" type="button" id="goReg" style="margin-top:18px">등록하기</button>':''}</div>`};
 gal.addEventListener('click',e=>{if(e.target.id==='goReg')openReg()});
+let photoOff=false;
 const render=()=>{
  if(!membersLoaded){lockMsg('확인 중…','등록 여부를 확인하고 있어요.',false);return}
- if(!myId||!members[myId]){lockMsg('등록한 친구만 볼 수 있어요','오른쪽 위 ‘등록하기’에서 내 이름을 고르면 아카이브가 열려요.',!!myId);return}
+ if(!myId||!members[myId]){lockMsg('등록한 친구만 볼 수 있어요','오른쪽 위 ‘등록하기’에서 내 이름을 고르고 반 코드를 입력하면 아카이브가 열려요.',true);return}
+ if(photoOff){$('openUp').hidden=true;chips.innerHTML='';$('aTitle').textContent='';$('aCount').textContent='';gal.innerHTML='<div class="empty"><b>사진첩은 준비 중이에요</b>등록은 완료됐어요! 사진 올리기 기능은 곧 열려요.</div>';return}
  $('openUp').hidden=!canEdit;
  renderChips();
  shown=photos.filter(p=>albOf(p)===filter);
@@ -524,7 +521,7 @@ $('up').addEventListener('submit',async e=>{
 (async()=>{
  const timer=setTimeout(()=>{if(!dbRef||!photos.length)gal.innerHTML='<div class="empty"><b>사진첩을 불러오지 못했어요</b>로그인한 상태로 페이지를 다시 열어 주세요.</div>'},10000);
  const db=await claude.use('db');
- if(!db){clearTimeout(timer);gal.innerHTML='<div class="empty"><b>사진첩을 볼 수 없어요</b>Claude에 로그인한 상태에서 이 페이지를 열어 주세요.</div>';return}
+ if(!db){clearTimeout(timer);photoOff=true;render();return}
  dbRef=db;
  const assets=await claude.use('assets');
  canEdit=!!assets;
@@ -572,7 +569,7 @@ nForm.addEventListener('submit',async e=>{
 (async()=>{
  const timer=setTimeout(()=>{if(!nDb)nList.innerHTML='<li class="nempty">공지를 불러오지 못했어요. 로그인한 상태로 다시 열어 주세요.</li>'},10000);
  const db=await claude.use('db');
- if(!db){clearTimeout(timer);nList.innerHTML='<li class="nempty">Claude에 로그인한 상태에서 공지를 볼 수 있어요.</li>';return}
+ if(!db){clearTimeout(timer);nList.innerHTML='<li class="nempty">공지는 곧 이곳에 올라와요.</li>';return}
  nDb=db;
  const u=await claude.use('user');
  try{nCan=u?!!(await u.canEdit()):false}catch(_){nCan=false}
