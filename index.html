@@ -49,7 +49,7 @@ nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
 </style>
 <nav><div class="wrap">
   <a class="mark" href="#top"><i>2·3</i><span>2학년 3반<small>2025학년도 아카이브</small></span></a>
-  <span class="who" id="who"><i aria-hidden="true">·</i><span>확인 중…</span></span><a class="l" href="#guide">사용법</a><a class="l" href="#notice">공지사항</a><a class="l" href="#archive">아카이브</a>
+  <span class="who" id="who"><i aria-hidden="true">·</i><span>확인 중…</span></span><a class="l" href="#guide">사용법</a><a class="l" href="#notice">자유게시판</a><a class="l" href="#archive">아카이브</a>
 </div></nav>
 
 <style>
@@ -135,7 +135,7 @@ nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
       <h3>심심해서 만든 우리 반 아카이브</h3>
       <p>윤지민이 심심해서 만든 2학년 3반 홈페이지예요.</p>
       <p>앞으로 계속 쓸지는 아직 잘 모르겠어요. 하지만 쓸모가 있다면 어떤 식으로든 활용할 수 있어요.</p>
-      <div class="ok">공지 확인, 사진 모으기, 좋아요·댓글까지 자유롭게 써 보세요.</div>
+      <div class="ok">자유게시판 글쓰기, 사진 모으기, 좋아요·댓글까지 자유롭게 써 보세요.</div>
     </div>
     <div class="gc">
       <span class="k">보안은 이렇게</span>
@@ -144,7 +144,7 @@ nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
       <ol class="steps">
         <li><i>1</i><b>반 코드 받기</b><small>윤지민에게 반 코드 4자리를 직접 받기</small></li>
         <li><i>2</i><b>등록하기</b><small>오른쪽 위 ‘등록하기’에서 내 이름을 고르고 반 코드 입력</small></li>
-        <li><i>✓</i><b>아카이브 열림</b><small>사진 보기·올리기, 좋아요·댓글 가능</small></li>
+        <li><i>✓</i><b>게시판·아카이브 열림</b><small>글쓰기, 좋아요·댓글, 사진 보기 가능</small></li>
       </ol>
     </div>
   </div>
@@ -165,6 +165,8 @@ nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
 .nlist .dt small{display:block;font:400 13px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:6px}
 .nlist h3{font-size:22px}
 .nlist .by{display:block;font:400 13px "Noto Sans KR",sans-serif;color:var(--soft);margin-top:6px;letter-spacing:0}
+.nlist li.pinned{background:var(--blush)}
+.nlist li.pinned summary{padding-left:12px;padding-right:12px}
 .nlist .tag{display:inline-block;font:500 12px "Noto Sans KR",sans-serif;background:var(--blush);color:var(--red);padding:2px 10px;margin-right:10px;vertical-align:middle}
 .nlist .arr{color:var(--soft);transition:transform .2s;font-size:18px}
 .nlist details[open] .arr{transform:rotate(180deg)}
@@ -212,14 +214,14 @@ nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
 @media(max-width:700px){.nlist summary{grid-template-columns:minmax(0,1fr) auto}.nlist .dt{grid-column:1/-1;font-size:22px}.nlist .dt small{display:inline;margin:0 0 0 8px}.nlist .body{padding-left:4px}}
 </style>
 <section class="band" id="notice"><div class="wrap">
-  <div class="head"><div><h2>공지사항</h2><p class="lead">우리 반 아카이브 소식과 안내를 전해요. 제목을 누르면 내용이 펼쳐져요.</p></div><button class="nbtn" id="nNew" type="button" hidden>＋ 공지 쓰기</button></div>
+  <div class="head"><div><h2>자유게시판</h2><p class="lead">등록한 친구라면 누구나 글을 쓸 수 있어요. 제목을 누르면 내용과 댓글이 펼쳐져요.</p></div><button class="nbtn" id="nNew" type="button" hidden>＋ 글쓰기</button></div>
   <form class="nform" id="nForm" hidden>
     <label>제목<input type="text" id="nTitle" maxlength="60" required></label>
     <label>내용<textarea id="nBody" maxlength="2000"></textarea></label>
-    <div class="row"><label class="chk"><input type="checkbox" id="nPin"> 중요 공지로 맨 위에 고정</label><span><button class="nbtn" type="button" id="nCancel">취소</button> <button class="nbtn red" type="submit" id="nSave">올리기</button></span></div>
+    <div class="row"><label class="chk" id="nPinRow" hidden><input type="checkbox" id="nPin"> 공지로 맨 위에 고정</label><span><button class="nbtn" type="button" id="nCancel">취소</button> <button class="nbtn red" type="submit" id="nSave">올리기</button></span></div>
     <p class="small" id="nMsg" style="margin:0"></p>
   </form>
-  <ol class="nlist" id="nList"><li class="nempty">공지를 불러오는 중…</li></ol>
+  <ol class="nlist" id="nList"><li class="nempty">게시판을 불러오는 중…</li></ol>
 </div></section>
 
 
@@ -432,7 +434,7 @@ const refresh=async()=>{
   (t.data||[]).forEach(x=>{const n=typeof x==='object'?+Object.values(x)[0]:+x;if(RN[n])regBy[n]='x'});
   if(me&&RN[me]){regBy[me]='me';members.me=me;myId='me'}else myId=null;
  }catch(_){regMsg='등록 정보를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.'}
- updateWho();membersLoaded=true;render();if(!reg.hidden)renderReg();
+ updateWho();membersLoaded=true;render();if(!reg.hidden)renderReg();bLoad();
 };
 function openReg(){regPick=null;regMsg='';codeDraft='';reg.hidden=false;document.body.style.overflow='hidden';renderReg();$('regClose').focus();refresh()}
 const closeReg=()=>{reg.hidden=true;document.body.style.overflow=''};
@@ -455,7 +457,7 @@ $('regAct').addEventListener('click',async e=>{
  }
  if(e.target.id==='regOff'){regBusy=true;await sb.rpc('unregister',{p_token:token});regBusy=false;saveTok(null);regMsg='등록을 취소했어요.';await refresh()}
 });
-(async()=>{await null;if(!sb){updateWho();membersLoaded=true;render();return}refresh()})();
+(async()=>{await null;if(!sb){updateWho();membersLoaded=true;render();bLoad();return}refresh()})();
 const gal=$('gallery'),chips=$('chips');
 let photos=[],filter='일상',cur=-1,dbRef=null,canEdit=false,shown=[];
 $('upMon').innerHTML=ALBUMS.map(([m])=>`<option>${m}</option>`).join('');
@@ -537,107 +539,86 @@ $('up').addEventListener('submit',async e=>{
  },err=>{clearTimeout(timer);gal.innerHTML='<div class="empty"><b>사진첩을 불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'});
 })();
 
-/* ---------- 공지사항 ---------- */
+/* ---------- 자유게시판 ---------- */
 const nList=$('nList'),nForm=$('nForm');
-let notices=[],nEdit=null,nDb=null,nCan=false,nDel=null;
-const fmt=t=>{const d=new Date(t);return [d.getFullYear(),`${d.getMonth()+1}.${d.getDate()}`]};
-const nRender=()=>{
- if(!notices.length){nList.innerHTML=`<li class="nempty">아직 올라온 공지가 없어요.</li>`;return}
- const list=[...notices].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at-a.at);
- const fk0=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.fk:null;const opened=new Set([...nList.querySelectorAll('details[open]')].map(d=>d.dataset.id));nList.innerHTML=list.map(n=>{const [y,md]=fmt(n.at);return `<li><details data-id="${esc(n.id)}"${opened.has(n.id)||nOpenIds.has(n.id)?' open':''}><summary><span class="dt">${md}<small>${y}</small></span><h3>${n.pin?'<span class="tag">중요</span>':''}${esc(n.title)}<span class="by" data-uid="${esc(n.by||'')}">${n.by?'작성자 확인 중…':''}</span>${cntLine(n.id)}</h3><span class="arr" aria-hidden="true">⌄</span></summary><div class="body">${esc(n.body||'')}${socBlock(n.id)}${nCan?`<div class="tools" data-id="${esc(n.id)}">${nDel===n.id?'정말 지울까요? <button class="nbtn red" type="button" data-a="yes">지우기</button><button class="nbtn" type="button" data-a="no">취소</button>':'<button class="nbtn" type="button" data-a="edit">수정</button><button class="nbtn" type="button" data-a="del">삭제</button>'}</div>`:''}</div></details></li>`}).join('');
- fillNames(nList);
+let posts=[],meInfo=null,openIds=new Set(),drafts={},replyOpen=null,cMsg={},delAsk=null,bBusy=false,bLoaded=false;
+const pad=n=>String(n).padStart(2,'0');
+const who=n=>RN[n]?`${n}번 ${RN[n]}`:`${n}번`;
+const stamp=t=>{const d=new Date(t);return {y:d.getFullYear(),md:`${d.getMonth()+1}.${d.getDate()}`,full:`${d.getMonth()+1}.${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`}};
+const rpc=async(fn,args)=>{const {data,error}=await sb.rpc(fn,Object.assign({p_token:token},args||{}));if(error)throw error;return data};
+const ERR={not_member:'등록한 친구만 쓸 수 있어요.',empty:'내용을 입력해 주세요.',too_long:'글자 수가 너무 많아요.',too_many:'너무 빨리 많이 쓰고 있어요. 잠시 뒤에 다시 해 주세요.',gone:'이미 지워진 글이나 댓글이에요.',not_admin:'관리자만 할 수 있어요.',not_allowed:'내가 쓴 것만 지울 수 있어요.'};
+const lockBoard=()=>{posts=[];$('nNew').hidden=true;nForm.hidden=true;nList.innerHTML='<li class="nempty">등록한 친구만 게시판을 볼 수 있어요.<br><button class="nbtn red" type="button" data-x="goreg" style="margin-top:14px">등록하기</button></li>'};
+async function bLoad(){
+ if(!sb){nList.innerHTML='<li class="nempty">게시판이 아직 연결되지 않았어요.</li>';return}
+ if(!token||!members.me){lockBoard();return}
+ try{
+  const [r,mi]=await Promise.all([rpc('list_posts'),rpc('me_info')]);
+  if(!r||!r.ok){lockBoard();return}
+  posts=r.posts||[];meInfo=mi;bLoaded=true;
+  $('nNew').hidden=false;$('nPinRow').hidden=!(meInfo&&meInfo.is_admin);
+  bRender();
+ }catch(_){nList.innerHTML='<li class="nempty">게시판을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'}
+}
+const isAdm=()=>!!(meInfo&&meInfo.is_admin),myNum=()=>meInfo?meInfo.num:members.me;
+const cItem=(c,pid,isReply)=>{
+ if(c.deleted)return '<span class="ct gone">삭제된 댓글이에요</span>';
+ const acts=`<span class="ca"><button class="cbtn${c.liked?' on':''}" type="button" data-x="clike" data-id="${c.id}" aria-pressed="${!!c.liked}">${c.liked?'♥':'♡'} ${c.likes||''}</button>${isReply?'':`<button class="cbtn" type="button" data-x="reply" data-id="${c.id}">답글</button>`}${(c.num===myNum()||isAdm())?`<button class="cbtn" type="button" data-x="cdel" data-id="${c.id}">삭제</button>`:''}</span>`;
+ return `<span class="cn">${esc(who(c.num))}<small>${stamp(c.created_at).full}</small></span><span class="ct">${esc(c.body)}</span>${acts}`;
+};
+const socBlock=p=>{
+ const cs=p.comments||[],tops=cs.filter(c=>!c.parent_id),kids={};
+ cs.filter(c=>c.parent_id).forEach(c=>{(kids[c.parent_id]=kids[c.parent_id]||[]).push(c)});
+ const thread=c=>{const rs=kids[c.id]||[],open=replyOpen===`${p.id}|${c.id}`;
+  return `<li class="cm">${cItem(c,p.id,false)}${(rs.length||open)?`<ul class="rp">${rs.map(r=>`<li class="cm">${cItem(r,p.id,true)}</li>`).join('')}${open?`<li><form class="cform" data-post="${p.id}" data-parent="${c.id}"><input data-fk="r:${p.id}|${c.id}" maxlength="300" placeholder="답글 달기" aria-label="답글"><button type="submit">등록</button><button type="button" class="cbtn" data-x="rcancel">취소</button></form></li>`:''}</ul>`:''}</li>`};
+ return `<div class="soc" data-post="${p.id}"><button class="like" type="button" data-x="plike" data-id="${p.id}" aria-pressed="${!!p.liked}"><b>${p.liked?'♥':'♡'}</b>좋아요 ${p.likes}</button>
+<ul class="cl">${tops.map(thread).join('')}</ul>
+<form class="cform" data-post="${p.id}"><input data-fk="c:${p.id}" maxlength="300" placeholder="댓글 달기" aria-label="댓글"><button type="submit">등록</button></form><p class="cmsg">${esc(cMsg[p.id]||'')}</p></div>`;
+};
+function bRender(){
+ if(!posts.length){nList.innerHTML='<li class="nempty">아직 글이 없어요. 첫 글을 써 보세요!</li>';return}
+ const fk0=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.fk:null;
+ nList.innerHTML=posts.map(p=>{const s=stamp(p.created_at),nc=(p.comments||[]).filter(c=>!c.deleted).length,mine=p.num===myNum();
+  const tools=(isAdm()||mine)?`<div class="tools">${isAdm()?`<button class="nbtn" type="button" data-x="pin" data-id="${p.id}" data-v="${p.pinned?0:1}">${p.pinned?'고정 해제':'상단 고정'}</button>`:''}${delAsk===p.id?`정말 지울까요? <button class="nbtn red" type="button" data-x="pdelyes" data-id="${p.id}">지우기</button><button class="nbtn" type="button" data-x="pdelno">취소</button>`:`<button class="nbtn" type="button" data-x="pdel" data-id="${p.id}">삭제</button>`}</div>`:'';
+  return `<li${p.pinned?' class="pinned"':''}><details data-id="${p.id}"${openIds.has(String(p.id))?' open':''}><summary><span class="dt">${s.md}<small>${s.y}</small></span><h3>${p.pinned?'<span class="tag">공지</span>':''}${esc(p.title)}<span class="by">${esc(who(p.num))}</span>${(p.likes||nc)?`<span class="cnt">♥ ${p.likes} · 댓글 ${nc}</span>`:''}</h3><span class="arr" aria-hidden="true">⌄</span></summary><div class="body">${esc(p.body)}${tools}${socBlock(p)}</div></details></li>`}).join('');
  nList.querySelectorAll('[data-fk]').forEach(i=>{i.value=drafts[i.dataset.fk]||''});
  if(fk0){const el=nList.querySelector(`[data-fk="${CSS.escape(fk0)}"]`);if(el){el.focus();const L=el.value.length;try{el.setSelectionRange(L,L)}catch(_){}}}
- nameOf(Object.values(comments).flat().map(c=>c.by)).then(m=>{nList.querySelectorAll('.cn[data-cuid]').forEach(e=>{e.firstChild.textContent=m[e.dataset.cuid]||'알 수 없음'})});
-};
-const nOpen=n=>{nEdit=n?n.id:null;nForm.hidden=false;$('nTitle').value=n?n.title:'';$('nBody').value=n?n.body||'':'';$('nPin').checked=!!(n&&n.pin);$('nSave').textContent=n?'수정 저장':'올리기';$('nMsg').textContent='';$('nTitle').focus()};
-$('nNew').addEventListener('click',()=>nOpen(null));
-$('nCancel').addEventListener('click',()=>{nForm.hidden=true;nEdit=null});
-nList.addEventListener('click',async e=>{
- const b=e.target.closest('button[data-a]');if(!b)return;
- const id=b.closest('.tools').dataset.id,a=b.dataset.a;
- if(a==='edit'){nOpen(notices.find(n=>n.id===id));nForm.scrollIntoView({block:'center'})}
- if(a==='del'){nDel=id;nRender();nList.querySelector(`.tools[data-id="${CSS.escape(id)}"]`)?.closest('details')?.setAttribute('open','')}
- if(a==='no'){nDel=null;nRender()}
- if(a==='yes'){try{await nDb.collection('notices').doc(id).delete();nDel=null}catch(err){b.closest('.tools').textContent='지우지 못했어요. 편집 권한을 확인해 주세요.'}}
-});
-nForm.addEventListener('submit',async e=>{
- e.preventDefault();
- const title=$('nTitle').value.trim();if(!title||!nDb)return;
- const old=nEdit?notices.find(n=>n.id===nEdit):null;
- const id=nEdit||('n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
- $('nSave').disabled=true;
- try{await nDb.collection('notices').doc(id).set({title,body:$('nBody').value.trim(),pin:$('nPin').checked,at:old?old.at:Date.now(),by:old&&old.by?old.by:(myId||'')});nForm.hidden=true;nEdit=null}
- catch(err){$('nMsg').textContent='저장하지 못했어요. 이 페이지의 편집 권한이 있어야 공지를 쓸 수 있어요.'}
- $('nSave').disabled=false;
-});
-(async()=>{
- const timer=setTimeout(()=>{if(!nDb)nList.innerHTML='<li class="nempty">공지를 불러오지 못했어요. 로그인한 상태로 다시 열어 주세요.</li>'},10000);
- const db=await claude.use('db');
- if(!db){clearTimeout(timer);nList.innerHTML='<li class="nempty">공지는 곧 이곳에 올라와요.</li>';return}
- nDb=db;
- const u=await claude.use('user');
- try{nCan=u?!!(await u.canEdit()):false}catch(_){nCan=false}
- $('nNew').hidden=!nCan;
- db.collection('notices').onSnapshot(snap=>{clearTimeout(timer);notices=snap.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.title);nRender()},
-  err=>{clearTimeout(timer);nList.innerHTML='<li class="nempty">공지를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'});
-})();
-
-/* ---------- 좋아요 · 댓글 ---------- */
-let likes={},likeDocs={},comments={},cDocs={},drafts={},cMsg={},nOpenIds=new Set(),replyOpen=null;
-const myLikes=()=>Object.assign({},likeDocs[myId]||{});
-const cntLine=id=>{const l=(likes[id]||[]).length,c=(comments[id]||[]).length;return (l||c)?`<span class="cnt">♥ ${l} · 댓글 ${c}</span>`:''};
-const ago=t=>{const d=new Date(t);return `${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-const ckey=c=>`c:${c.by}:${c.cid}`;
-const cItem=(c,id,isReply)=>{
- const k=ckey(c),ls=likes[k]||[],mine=myId&&ls.includes(myId),rk=`${c.by}:${c.cid}`;
- const acts=myId?`<span class="ca"><button class="cbtn${mine?' on':''}" type="button" data-x="clike" data-k="${esc(k)}" aria-pressed="${!!mine}">${mine?'♥':'♡'} ${ls.length||''}</button>${isReply?'':`<button class="cbtn" type="button" data-x="reply" data-k="${esc(rk)}">답글</button>`}${(c.by===myId||isAdmin)?`<button class="cbtn" type="button" data-x="cdel" data-by="${esc(c.by)}" data-cid="${esc(c.cid)}">삭제</button>`:''}</span>`:(ls.length?`<span class="ca"><span class="cbtn">♥ ${ls.length}</span></span>`:'');
- return `<span class="cn" data-cuid="${esc(c.by)}">${esc(labelUid(c.by)||'…')}<small>${ago(c.at)}</small></span><span class="ct">${esc(c.text)}</span>${acts}`;
-};
-const socBlock=id=>{
- const ls=likes[id]||[],mine=myId&&ls.includes(myId),cs=comments[id]||[];
- const tops=cs.filter(c=>!c.parent),keys=new Set(tops.map(c=>`${c.by}:${c.cid}`)),kids={};
- cs.filter(c=>c.parent).forEach(c=>{const pk=`${c.pby}:${c.parent}`;(kids[pk]=kids[pk]||[]).push(c)});
- const orphan=Object.keys(kids).filter(k=>!keys.has(k));
- const thread=(pk,head)=>{const rs=kids[pk]||[];const open=replyOpen===`${id}|${pk}`;
-  return `<li class="cm">${head}${(rs.length||open)?`<ul class="rp">${rs.map(r=>`<li class="cm">${cItem(r,id,true)}</li>`).join('')}${open?`<li><form class="cform rform" data-nid="${esc(id)}" data-pk="${esc(pk)}"><input data-fk="r:${esc(id)}|${esc(pk)}" maxlength="300" placeholder="답글 달기" aria-label="답글"><button type="submit">등록</button><button type="button" class="cbtn" data-x="rcancel">취소</button></form></li>`:''}</ul>`:''}</li>`};
- return `<div class="soc" data-nid="${esc(id)}"><button class="like" type="button" data-x="like" aria-pressed="${!!mine}"><b>${mine?'♥':'♡'}</b>좋아요 ${ls.length}</button>
-<ul class="cl">${tops.map(c=>thread(`${c.by}:${c.cid}`,cItem(c,id,false))).join('')}${orphan.map(pk=>thread(pk,'<span class="ct gone">삭제된 댓글이에요</span>')).join('')}</ul>
-${myId?`<form class="cform" data-nid="${esc(id)}"><input data-fk="c:${esc(id)}" maxlength="300" placeholder="댓글 달기" aria-label="댓글"><button type="submit">등록</button></form>`:''}<p class="cmsg">${esc(cMsg[id]||'')}</p></div>`;
-};
-nList.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;if(d.open)nOpenIds.add(d.dataset.id);else nOpenIds.delete(d.dataset.id)},true);
+}
+const act=async(fn,args,pid)=>{if(bBusy)return;bBusy=true;try{const r=await rpc(fn,args);if(r&&r.ok===false&&r.err){cMsg[pid]=ERR[r.err]||'처리하지 못했어요.';setTimeout(()=>{cMsg[pid]='';bRender()},5000)}}catch(_){cMsg[pid]='처리하지 못했어요. 잠시 뒤 다시 해 주세요.'}bBusy=false;await bLoad()};
+nList.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;if(d.open)openIds.add(d.dataset.id);else openIds.delete(d.dataset.id)},true);
 nList.addEventListener('input',e=>{const f=e.target.dataset.fk;if(f)drafts[f]=e.target.value});
-const socFail=(id,t)=>{cMsg[id]=t;nRender();setTimeout(()=>{cMsg[id]='';nRender()},5000)};
-const toggleLike=async(id,key,b)=>{const m=myLikes();if(m[key])delete m[key];else m[key]=Date.now();b.disabled=true;
- try{await nDb.collection('likes').doc(myId).set(m)}catch(_){socFail(id,'좋아요를 누르지 못했어요. 보기만 가능한 권한이면 막혀 있어요.')}b.disabled=false};
-nList.addEventListener('click',async e=>{
+nList.addEventListener('click',e=>{
  const b=e.target.closest('button[data-x]');if(!b)return;
- const id=b.closest('.soc').dataset.nid,x=b.dataset.x;
- if(x==='rcancel'){replyOpen=null;nRender();return}
- if(!nDb||!myId){socFail(id,'로그인한 상태에서 쓸 수 있어요.');return}
- if(x==='like')toggleLike(id,id,b);
- if(x==='clike')toggleLike(id,b.dataset.k,b);
- if(x==='reply'){const k=`${id}|${b.dataset.k}`;replyOpen=replyOpen===k?null:k;nRender();if(replyOpen){const i=nList.querySelector(`[data-fk="r:${CSS.escape(k)}"]`);if(i)i.focus()}}
- if(x==='cdel'){const by=b.dataset.by,cid=b.dataset.cid,items=Object.assign({},(cDocs[by]||{}));delete items[cid];
-  try{await nDb.collection('comments').doc(by).set({items})}catch(_){socFail(id,'댓글을 지우지 못했어요.')}}
+ const x=b.dataset.x,id=b.dataset.id?+b.dataset.id:null,soc=b.closest('[data-post]'),pid=soc?+soc.dataset.post:id;
+ if(x==='goreg'){openReg();return}
+ if(x==='plike')act('toggle_post_like',{p_id:id},pid);
+ if(x==='clike')act('toggle_comment_like',{p_id:id},pid);
+ if(x==='cdel')act('delete_comment',{p_id:id},pid);
+ if(x==='pin')act('set_pin',{p_id:id,p_pinned:b.dataset.v==='1'},id);
+ if(x==='pdel'){delAsk=id;bRender()}
+ if(x==='pdelno'){delAsk=null;bRender()}
+ if(x==='pdelyes'){delAsk=null;openIds.delete(String(id));act('delete_post',{p_id:id},id)}
+ if(x==='reply'){const k=`${pid}|${id}`;replyOpen=replyOpen===k?null:k;bRender();if(replyOpen){const i=nList.querySelector(`[data-fk="r:${CSS.escape(k)}"]`);if(i)i.focus()}}
+ if(x==='rcancel'){replyOpen=null;bRender()}
 });
 nList.addEventListener('submit',async e=>{
  const f=e.target.closest('.cform');if(!f)return;e.preventDefault();
- const inp=f.querySelector('input'),id=f.dataset.nid,text=inp.value.trim(),fk=inp.dataset.fk;if(!text)return;
- if(!nDb||!myId){socFail(id,'로그인한 상태에서 쓸 수 있어요.');return}
- const items=Object.assign({},cDocs[myId]||{});const cid='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
- const item={notice:id,text,at:Date.now()};
- if(f.dataset.pk){const i=f.dataset.pk.indexOf(':');const pby=f.dataset.pk.slice(0,i);const parent=f.dataset.pk.slice(i+1);item.pby=pby;item.parent=parent}
- items[cid]=item;
- const btn=f.querySelector('button[type=submit]');btn.disabled=true;
- try{await nDb.collection('comments').doc(myId).set({items});drafts[fk]='';inp.value='';if(f.dataset.pk)replyOpen=null;nRender()}catch(_){socFail(id,'댓글을 올리지 못했어요. 보기만 가능한 권한이면 막혀 있어요.')}
- btn.disabled=false;
+ const inp=f.querySelector('input'),text=inp.value.trim(),fk=inp.dataset.fk;if(!text)return;
+ const pid=+f.dataset.post,parent=f.dataset.parent?+f.dataset.parent:null;
+ drafts[fk]='';inp.value='';if(parent)replyOpen=null;
+ await act('add_comment',{p_post:pid,p_parent:parent,p_body:text},pid);
 });
-(async()=>{
- const db=await claude.use('db');if(!db)return;
- db.collection('likes').onSnapshot(snap=>{likeDocs={};likes={};snap.docs.forEach(d=>{const x=d.data()||{};likeDocs[d.id]=x;Object.keys(x).forEach(n=>{(likes[n]=likes[n]||[]).push(d.id)})});nRender()},()=>{});
- db.collection('comments').onSnapshot(snap=>{cDocs={};comments={};snap.docs.forEach(d=>{const it=(d.data()||{}).items||{};cDocs[d.id]=it;Object.entries(it).forEach(([cid,c])=>{if(c&&c.notice&&c.text)(comments[c.notice]=comments[c.notice]||[]).push({cid,by:d.id,text:c.text,at:c.at||0,parent:c.parent||'',pby:c.pby||''})})});Object.values(comments).forEach(a=>a.sort((x,y)=>x.at-y.at));nRender()},()=>{});
-})();
+$('nNew').addEventListener('click',()=>{nForm.hidden=false;$('nTitle').value='';$('nBody').value='';$('nPin').checked=false;$('nMsg').textContent='';$('nTitle').focus()});
+$('nCancel').addEventListener('click',()=>{nForm.hidden=true});
+nForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const title=$('nTitle').value.trim();if(!title)return;
+ $('nSave').disabled=true;
+ try{const r=await rpc('create_post',{p_title:title,p_body:$('nBody').value,p_pinned:$('nPin').checked});
+  if(r&&r.ok){nForm.hidden=true;await bLoad()}else $('nMsg').textContent=ERR[r&&r.err]||'올리지 못했어요.'}
+ catch(_){$('nMsg').textContent='올리지 못했어요. 잠시 뒤 다시 해 주세요.'}
+ $('nSave').disabled=false;
+});
+setInterval(()=>{const a=document.activeElement;if(document.visibilityState==='visible'&&members.me&&!(a&&a.dataset&&a.dataset.fk)&&nForm.hidden)bLoad()},20000);
 }
 </script>
 </body>
