@@ -18,6 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#2b3035,#eceae6);--soft:light-dark(#5d5d5d,#a9adb1);--red:light-dark(#9a0009,#e0545c);--blush:light-dark(#f3e0e1,#2a1d1f);--line:light-dark(#e4e1dd,#2f3438);--char:#2b3035;--char2:#1f2327;--alt:light-dark(#f7f5f2,#1c2023)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Nanum Myeongjo",serif;line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
@@ -306,13 +307,15 @@ nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
 
 
 <style>
-.reg{position:fixed;inset:0;z-index:30;background:rgba(10,11,13,.7);display:grid;place-items:center;padding:16px}
+.reg{position:fixed;inset:0;z-index:30;background:rgba(10,11,13,.7);display:flex;align-items:center;justify-content:center;padding:12px}
 .reg[hidden]{display:none}
-.rbox{background:var(--bg);color:var(--ink);width:min(720px,100%);max-height:calc(100% - 16px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-top:4px solid #9a0009}
+.rbox{background:var(--bg);color:var(--ink);width:min(720px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;border-top:4px solid #9a0009}
+.rbox>*{flex:none}
 .rtop{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:22px 22px 14px}
 .rtop h3{font-size:26px}
 .rtop p{margin:4px 0 0;color:var(--soft);font-size:14px}
-.rlist{overflow:auto;padding:4px 22px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+.rbox>.rlist{flex:1 1 auto;min-height:0}
+.rlist{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 22px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
 .ri{display:flex;gap:4px}
 .ri button[data-n]{flex:1;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 15px "Noto Sans KR",sans-serif;cursor:pointer;text-align:left}
 .ri button[data-n] i{font-style:normal;font:700 13px "Nanum Myeongjo",serif;color:var(--red);min-width:1.6em}
@@ -323,12 +326,14 @@ nav a.l:hover,nav a.l:focus-visible{border-color:#fff;outline:none}
 .ri.me button[data-n]{background:#9a0009;color:#fff;border-color:#9a0009}
 .ri.me button[data-n] i,.ri.me button[data-n] small{color:#fff}
 .ri .rel{font:12px "Noto Sans KR",sans-serif;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;padding:0 8px}
+@media(max-width:600px){.rtop{padding:16px 14px 10px}.rtop h3{font-size:22px}.rtop p{font-size:13px}.rtop .rbtn{min-height:40px;padding:6px 12px;font-size:14px;white-space:nowrap}.rlist{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 14px 10px}.ri button[data-n]{min-height:44px;padding:4px 6px;gap:4px;font-size:14px}.ri button[data-n] i{min-width:1.3em;font-size:12px}.ri button[data-n] small{display:none}.ract{padding:12px 14px 14px}.rcode input{width:6em;font-size:18px}}
 .ract{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px 20px;border-top:1px solid var(--line);font-size:14px}
 .rbtn{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:10px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .rbtn.red{background:#9a0009;border-color:#9a0009;color:#fff}
 .rcode{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rcode input,.radm input{font:500 20px "Noto Sans KR",sans-serif;letter-spacing:.4em;width:7.2em;text-align:center;padding:8px 6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .rcode input:focus,.radm input:focus{outline:2px solid var(--red);outline-offset:-1px}
+.radm[hidden]{display:none!important}
 .radm{border-top:1px solid var(--line);padding:14px 22px 18px;background:var(--alt);display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px}
 .radm b{font-weight:500}
 .rbtn:focus-visible,.ri button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
